@@ -25,7 +25,7 @@
         {% assign flavor_icon = 'https://cdn.shopify.com/s/files/1/2340/1623/files/lime2.svg?v=1738881712' %}
         {% endif %}
         <div class="top-section">
-          <img src="{{ flavor_icon }}" class="bg-nutrition-fruit flavor-bg" alt="Flavor illustration" width="114" height="118" loading="lazy">
+          {% unless product.handle contains "cozy-hot-chocolate" %}<img src="{{ flavor_icon }}" class="bg-nutrition-fruit flavor-bg" alt="Flavor illustration" width="114" height="118" loading="lazy">{% endunless %}
           <div class="whats-in-craftmix">
               <h4 class="whats-in-craftmix-subheading">What's in CraftMix</h4>
               <h3 class="whats-in-craftmix-heading">Quality Ingredients, Amazing Taste</h3>
@@ -62,7 +62,7 @@
                     <table class="nutrition-table" style=" color: {{ nutrition_card_text }};">
                       <tr>
                           <th><span class="visually-hidden">Blank header</span></th>
-                          <th class="table-th">Per 7g Packet</th>
+                          <th class="table-th">Per {% if product.handle contains "cozy-hot-chocolate" %}18g Stick Pack{% else %}7g Packet{% endif %}</th>
                           <th class="table-th">DV%</th>
                       </tr>
                       <tr>
@@ -87,7 +87,7 @@
                       </tr>
                       <tr>
                           <td>Protein</td>
-                          <td>{{ product.metafields.custom.protein_mass.value | default: 0 }}mg</td>
+                          <td>{{ product.metafields.custom.protein_mass.value | default: 0 }}{% if product.handle contains "cozy-hot-chocolate" %}g{% else %}mg{% endif %}</td>
                           <td>{{ product.metafields.custom.protein_dv.value | default: 0 }}%</td>
                       </tr>
                       <tr>
@@ -136,11 +136,11 @@
       {% assign flavor_icon = 'https://cdn.shopify.com/s/files/1/2340/1623/files/lime2.svg?v=1738881712' %}
       {% endif %}
       <div class="top-section">
-         <img src="{{ flavor_icon }}" class="bg-nutrition-fruit flavor-bg" alt="Flavor illustration" width="114" height="118" loading="lazy">
+         {% unless product.handle contains "cozy-hot-chocolate" %}<img src="{{ flavor_icon }}" class="bg-nutrition-fruit flavor-bg" alt="Flavor illustration" width="114" height="118" loading="lazy">{% endunless %}
          <div class="whats-in-craftmix">
             <h4 class="whats-in-craftmix-subheading">What's in CraftMix</h4>
             <h3 class="whats-in-craftmix-heading">Quality Ingredients, Amazing Taste</h3>
-            <p class="whats-in-craftmix-paragraph">Craftmix never uses artificial flavors, sweeteners, or preservatives and each flavor is made from real-fruit powders.</p>
+            <p class="whats-in-craftmix-paragraph">Craftmix never uses artificial flavors, sweeteners, or preservatives and each flavor is made {% if product.handle contains "cozy-hot-chocolate" %}with real chocolate{% else %}from real-fruit powders{% endif %}.</p>
             <div class="flavor-bar" data-flavor="{{ product.metafields.custom.flavor_measure.value }}">
                <div class="flavor-range">
                   <div class="flavor-range-fill"></div>
@@ -168,7 +168,7 @@
                   <table class="nutrition-table" style=" color: {{ nutrition_card_text }};">
                      <tr>
                         <th><span class="visually-hidden">Blank header</span></th>
-                        <th class="table-th">Per 7g Packet</th>
+                        <th class="table-th">Per {% if product.handle contains "cozy-hot-chocolate" %}18g Stick Pack{% else %}7g Packet{% endif %}</th>
                         <th class="table-th">DV%</th>
                      </tr>
                      <tr>
@@ -193,7 +193,7 @@
                      </tr>
                      <tr>
                         <td>Protein</td>
-                        <td>{{ product.metafields.custom.protein_mass.value | default: 0 }}mg</td>
+                        <td>{{ product.metafields.custom.protein_mass.value | default: 0 }}{% if product.handle contains "cozy-hot-chocolate" %}g{% else %}mg{% endif %}</td>
                         <td>{{ product.metafields.custom.protein_dv.value | default: 0 }}%</td>
                      </tr>
                      <tr>
