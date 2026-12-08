@@ -12,13 +12,13 @@
         <div class="craft-drinks-card-list-container">
           <ul class="craft-drinks-card-list">
             <li class="craft-drinks-card-list-item">
-              <div class="circle"><span>1</span></div>Pour 4oz water & optionally 1oz liquor
+              <div class="circle"><span>1</span></div>{% if product.handle contains "cozy-hot-chocolate" %}Pour 8oz warm milk{% else %}Pour 4oz water & optionally 1oz liquor{% endif %}
             </li>
             <li class="craft-drinks-card-list-item">
-              <div class="circle"><span>2</span></div>Stir in 1 Craftmix packet (30-60s)
+              <div class="circle"><span>2</span></div>{% if product.handle contains "cozy-hot-chocolate" %}Stir in 1 stick pack (30-60s){% else %}Stir in 1 Craftmix packet (30-60s){% endif %}
             </li>
             <li class="craft-drinks-card-list-item">
-              <div class="circle"><span>3</span></div>Serve over a lot of ice and enjoy
+              <div class="circle"><span>3</span></div>{% if product.handle contains "cozy-hot-chocolate" %}Enjoy{% else %}Serve over a lot of ice and enjoy{% endif %}
             </li>
           </ul>
         </div>
