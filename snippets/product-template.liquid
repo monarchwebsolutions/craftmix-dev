@@ -438,7 +438,7 @@
                     <p class="make-a-delicious">Make a delicious, flavorful {% if product.metafields.custom.variety_pack_products.value != blank %}cocktail{% else %}{{ product.title }}{% endif %} in 30 seconds,</p>
                     {% if product.metafields.custom.just_add != blank %}
                       <p class="product-metafield-just_add-text">
-                        {{ product.metafields.custom.just_add }} or enjoy as a mocktail.
+                        {{ product.metafields.custom.just_add }}{% if product.handle contains "cozy-hot-chocolate" %} or enjoy as boozy hot chocolate.{% else %} or enjoy as a mocktail.{% endif %}
                       </p>
                     {% endif %}
                     <p class="each-packet">Each packet makes 1 drink.</p>
