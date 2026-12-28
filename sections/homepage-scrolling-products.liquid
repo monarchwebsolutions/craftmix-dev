@@ -561,7 +561,7 @@ For inquiries or permissions, contact daniel@section.store
                         </div>
                       {% endif %}
                       {% if product.images.last != blank %}
-                        <img class="lazy-img" width="150" height="150" data-src="{{ product.images.last | image_url: width: 250 }}" alt="{{ product.images.last.alt }}" {% if lazy %}loading="lazy"{% endif %}>
+                        <img class="lazy-img" width="150" height="150" data-src="{{ product.images.last | image_url: width: 400 }}" alt="{{ product.images.last.alt }}" {% if lazy %}loading="lazy"{% endif %}>
                       {% else %}
                         {{ 'image' | placeholder_svg_tag }}
                       {% endif %}
@@ -592,7 +592,7 @@ For inquiries or permissions, contact daniel@section.store
                         </div>
                       {% endif %}
                       {% if product.images.last != blank %}
-                        <img width="150" height="150" src="{{ product.images.last | image_url: width: 250 }}" alt="{{ product.images.last.alt }}" {% if lazy %}loading="lazy"{% endif %}>
+                        <img width="150" height="150" src="{{ product.images.last | image_url: width: 262 }}" srcset="{{ product.images.last | image_url: width: 131 }} 131w, {{ product.images.last | image_url: width: 262 }} 262w, {{ product.images.last | image_url: width: 393 }} 393w" sizes="131px" alt="{{ product.images.last.alt }}" {% if lazy %}loading="lazy"{% endif %}>
                       {% else %}
                         {{ 'image' | placeholder_svg_tag }}
                       {% endif %}
@@ -634,7 +634,7 @@ For inquiries or permissions, contact daniel@section.store
                       </div>
                     {% endif %}
                     {% if product.images.last != blank %}
-                      <img width="150" height="150" src="{{ product.images.last | image_url }}" alt="{{ product.images.last.alt }}" {% if lazy %}loading="lazy"{% endif %}>
+                      <img width="150" height="150" src="{{ product.images.last | image_url: width: 262 }}" srcset="{{ product.images.last | image_url: width: 131 }} 131w, {{ product.images.last | image_url: width: 262 }} 262w, {{ product.images.last | image_url: width: 393 }} 393w" sizes="131px" alt="{{ product.images.last.alt }}" {% if lazy %}loading="lazy"{% endif %}>
                     {% else %}
                       {{ 'image' | placeholder_svg_tag }}
                     {% endif %}

@@ -988,7 +988,7 @@ h2.flavor-heading {
         {% assign image_urls = cleaned | split: ',' %}
         <div class="img-lg-container">
           <div id="lander-featured-image" class="img-wrapper-lg">
-            <img src="{{ main_product.featured_image | img_url: 'original' }}"
+            <img src="{{ main_product.featured_image | image_url: width: 1540 }}"
               alt='A variety of colorful cocktails in different glasses with fruit garnishes are displayed on a light blue background; text reads “60 Drinks, 10 Flavors.”.' width="704" height="704">
             </div>
             <button class="lp-main-prev-btn" aria-label="Previous slide">
@@ -1001,22 +1001,22 @@ h2.flavor-heading {
           </div>
        <div class="imgs-sm-container">
           <div class="img-wrapper-sm"><img
-              src="{{ main_product.images[1] | img_url: 'original' }}"
+              src="{{ main_product.images[1] | image_url: width: 1540 }}"
               alt='A Craftmix Variety 60 Pack with individual drink mix packets in assorted flavors displayed in front of the main package.' width="770" height="770"></div>
           <div class="img-wrapper-sm"><img
-              src="{{ main_product.images[2] | img_url: 'original' }}"
+              src="{{ main_product.images[2] | image_url: width: 1540 }}"
               alt="Craftmix cocktail drink mixes with colorful drinks and fresh fruit garnishes on a pink marble background." width="770" height="770"></div>
           <div id="lander-image-4" class="img-wrapper-sm"><img
-              src="{{ main_product.images[3] | img_url: 'original' }}"
+              src="{{ main_product.images[3] | image_url: width: 1540 }}"
               alt="Group of friends holding colorful Craftmix cocktails in blue cups with striped straws, featuring fresh garnishes and a Craftmix Variety Pack pouch." width="770" height="770"></div>
           <div class="img-wrapper-sm"><img
-              src="{{ main_product.images[4] | img_url: 'original' }}"
+              src="{{ main_product.images[4] | image_url: width: 1540 }}"
               alt="Craftmix Espresso Martini and Strawberry Mule cocktails with drink mix packets, fresh fruit, and garnishes on a cream-colored surface." width="770" height="770"></div>
          <div class="img-wrapper-sm"><img
-              src="{{ main_product.images[5] | img_url: 'original' }}"
+              src="{{ main_product.images[5] | image_url: width: 1540 }}"
               alt="Craftmix cocktails with drink mix packets, cupcakes, and bridal party accessories on a pink confetti background with a 'bride to be' sash." width="770" height="770"></div>
          <div class="img-wrapper-sm"><img
-              src="{{ main_product.images[6] | img_url: 'original' }}"
+              src="{{ main_product.images[6] | image_url: width: 1540 }}"
               alt="Group of friends smiling and enjoying Craftmix cocktails around a dining table with a Craftmix Variety Pack on display." width="770" height="770"></div>
         </div>
       </div>

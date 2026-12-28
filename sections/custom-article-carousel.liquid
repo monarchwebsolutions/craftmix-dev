@@ -22,7 +22,9 @@
                 <div class="custom-article-carousel-cell first-cell">
                   <div class="custom-article-carousel-card">
                     <div class="custom-article-carousel-card-img">
-                      <img src="{{ article.image | img_url: 'large' }}" alt="Linked article post image" width="330" height="378" loading="lazy">
+                      {% if article.image %}
+                        <img src="{{ article.image | image_url: width: 1000 }}" alt="Linked article post image" width="330" height="378" loading="lazy">
+                      {% endif %}
                     </div>
                     <div>
                       <p class="custom-article-carousel-card-text">

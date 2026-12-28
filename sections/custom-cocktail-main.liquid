@@ -919,7 +919,7 @@ input[type="radio"]:checked::after {
           {% assign gallery_image = section.settings[gallery_key] %}
           <div class="lp_image_carousel_embla__slide small-img-container">
             {% if gallery_image != blank %}
-              <img class="lp-carousel-image" src="{{ gallery_image | image_url: width: 1548 }}" alt="{{ gallery_image.alt | escape }}" width="248" height="260">
+              <img class="lp-carousel-image" src="{{ gallery_image | image_url: width: 496 }}" srcset="{{ gallery_image | image_url: width: 248 }} 248w, {{ gallery_image | image_url: width: 496 }} 496w, {{ gallery_image | image_url: width: 744 }} 744w" sizes="248px" alt="{{ gallery_image.alt | escape }}" width="248" height="260"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
             {% endif %}
           </div>
         {% endfor %}
@@ -937,7 +937,7 @@ input[type="radio"]:checked::after {
           {% endif %}
           <div id="lander-featured-image" class="img-wrapper-lg">
             {% if section.settings.hero_image != blank %}
-              <img src="{{ section.settings.hero_image | image_url: width: 1548 }}" alt="{{ section.settings.hero_image.alt | escape }}" width="770" height="706">
+              <img src="{{ section.settings.hero_image | image_url: width: 1548 }}" alt="{{ section.settings.hero_image.alt | escape }}" width="770" height="706" fetchpriority="high">
             {% endif %}
             </div>
             <button class="lp-main-prev-btn" aria-label="Previous slide">
@@ -953,7 +953,7 @@ input[type="radio"]:checked::after {
             {% assign gallery_image = section.settings[gallery_key] %}
             <div class="img-wrapper-sm"{% if forloop.first %} id="lander-image-4"{% endif %}>
               {% if gallery_image != blank %}
-                <img src="{{ gallery_image | image_url: width: 1548 }}" alt="{{ gallery_image.alt | escape }}" width="770" height="706">
+                <img src="{{ gallery_image | image_url: width: 1548 }}" alt="{{ gallery_image.alt | escape }}" width="770" height="706" loading="lazy">
               {% endif %}
             </div>
           {% endfor %}

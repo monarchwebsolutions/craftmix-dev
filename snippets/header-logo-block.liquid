@@ -23,7 +23,7 @@
       <img
         src="{{ section.settings.logo_dark | image_url: width: section.settings.logo_dark.width }}"
         alt="{{ logo_alt }}"
-        sizes="(min-width: 768px) {{ section.settings.logo_width }}px, {{ section.settings.logo_width_mobile }}px"
+        sizes="(min-width: 768px) {{ section.settings.logo_width | at_least: 192 }}px, {{ section.settings.logo_width_mobile | at_least: 176 }}px"
         srcset="{{ section.settings.logo_dark | image_url: width: 50 }} 50w,
           {{ section.settings.logo_dark | image_url: width: 100 }} 100w,
           {{ section.settings.logo_dark | image_url: width: 150 }} 150w,
@@ -48,7 +48,7 @@
       <img
         src="{{ section.settings.logo | image_url: width: section.settings.logo.width }}"
         alt="{{ logo_alt }}"
-        sizes="(min-width: 768px) {{ section.settings.logo_width }}px, {{ section.settings.logo_width_mobile }}px"
+        sizes="(min-width: 768px) {{ section.settings.logo_width | at_least: 192 }}px, {{ section.settings.logo_width_mobile | at_least: 176 }}px"
         srcset="{{ section.settings.logo | image_url: width: 50 }} 50w,
           {{ section.settings.logo | image_url: width: 100 }} 100w,
           {{ section.settings.logo | image_url: width: 150 }} 150w,

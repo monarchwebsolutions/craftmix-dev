@@ -27,11 +27,16 @@
           <div class="flavor-carousel-product-card-image">
             {% if product.images.last %}
               <a href="{{ product.url }}" class="product-card-link">
-                <img 
-                  src="{{ product.images.last | img_url: 'large' }}" 
-                  alt="{{ product.title | escape }}" 
-                  loading="lazy" 
-                  width="325" 
+                <img
+                  src="{{ product.images.last | image_url: width: 650 }}"
+                  srcset="{{ product.images.last | image_url: width: 325 }} 325w,
+                          {{ product.images.last | image_url: width: 650 }} 650w,
+                          {{ product.images.last | image_url: width: 975 }} 975w"
+                  sizes="325px"
+                  alt="{{ product.title | escape }}"
+                  loading="lazy"
+                  decoding="async"
+                  width="325"
                   height="278"/>
                   
               </a>

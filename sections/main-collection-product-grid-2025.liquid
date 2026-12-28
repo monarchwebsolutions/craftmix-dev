@@ -90,12 +90,21 @@
 
                   <div class="product-card-image{% if product.title contains 'Happy Hour Kit' %} happy-hour{% endif %}">
                     {% if product.images.size > 0 %}
-                      <img 
-                        src="{{ product.images.last | img_url: '361x309' }}" 
-                        alt="{{ product.title }}" 
-                        width="361" 
+                      {%- comment -%} CRO speed draft 2026-12: srcset at exact 1x/2x/3x of the 153px (mobile) and 361px (desktop) card box. {%- endcomment -%}
+                      {%- assign card_img = product.images.last -%}
+                      <img
+                        src="{{ card_img | image_url: width: 361 }}"
+                        srcset="{{ card_img | image_url: width: 306 }} 306w,
+                                {{ card_img | image_url: width: 361 }} 361w,
+                                {{ card_img | image_url: width: 459 }} 459w,
+                                {{ card_img | image_url: width: 722 }} 722w,
+                                {{ card_img | image_url: width: 1083 }} 1083w"
+                        sizes="(min-width: 851px) 361px, 153px"
+                        alt="{{ product.title | escape }}"
+                        width="361"
                         height="309"
-                        {% if index > 3 %}loading="lazy"{% else %}loading="eager"{% endif %}>
+                        decoding="async"
+                        {% if index < 2 %}loading="eager" fetchpriority="high"{% elsif index < 4 %}loading="eager"{% else %}loading="lazy" fetchpriority="low"{% endif %}>
                     {% else %}
                       <img 
                         src="{{ 'product-placeholder.png' | asset_url }}" 

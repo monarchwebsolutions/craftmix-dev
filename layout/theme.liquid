@@ -227,13 +227,7 @@
           suffix: "{{ template.suffix }}"
       };
     </script>
-    <script
-      type="module"
-      blocking="render"
-      fetchpriority="high"
-      src="https://cdn.intelligems.io/esm/29ae23c11802/bundle.js"
-      async
-    ></script>
+    {%- comment -%} CRO speed draft 2026-12: hard-coded render-blocking Intelligems loader removed (Intelligems tests are paused). App embeds unchanged. Rollback: restore the <script type=module src=cdn.intelligems.io/esm/29ae23c11802/bundle.js> tag here. {%- endcomment -%}
     <script type="text/javascript">
       (function (c, l, a, r, i, t, y) {
         c[a] =
@@ -437,7 +431,30 @@
       <!-- <script src="{{ 'swiper.js' | asset_url }}" defer></script> -->
       <script src="https://cdn.jsdelivr.net/npm/swiper@6.8.4/swiper-bundle.min.js" defer></script>
     {% endif %}
-    <script src="{{ 'lottie.js' | asset_url }}" defer></script>
+    {%- comment -%} CRO speed draft 2026-12: lottie.js (384 KB) now loads only when a Lottie animation is near the viewport. {%- endcomment -%}
+    <script>
+      (function(){
+        var loaded=false;
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          // The homepage hero may already be loading this player for its first wave.
+          if (window.customElements && window.customElements.get('lottie-player')) return;
+          var script = document.createElement('script');
+          script.src = "{{ 'lottie.js' | asset_url }}";
+          if (Array.from(document.scripts).some(function (el) { return el.src === script.src; })) return;
+          document.head.appendChild(script);
+        }
+        function start(){
+          var els=document.querySelectorAll('lottie-player,.lazy-lottie-container');
+          if(!els.length) return;
+          if(!('IntersectionObserver' in window)){ load(); return; }
+          var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ load(); io.disconnect(); } }); },{rootMargin:'400px 0px'});
+          els.forEach(function(el){ io.observe(el); });
+        }
+        if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+      })();
+    </script>
     <script src="{{ 'lottie-lazy.js' | asset_url }}" defer></script>
     <script>
       // Sticky Announcement Bar and Header Wrapper Script
