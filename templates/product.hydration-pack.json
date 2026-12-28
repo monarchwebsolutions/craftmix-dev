@@ -115,6 +115,7 @@
           "type": "text",
           "settings": {
             "text": "<p>Free Shipping on $40 Orders in the USA</p>",
+            "one_time_only": true,
             "number_of_lines_shown": "none",
             "read_more_label": "Read more",
             "see_less_label": "See less"
@@ -146,7 +147,7 @@
         "pack_18_regular_discount": 0,
         "pack_36_regular_discount": 25,
         "pack_18_subscribe_discount": 15,
-        "pack_36_subscribe_discount": 15,
+        "pack_36_subscribe_discount": 25,
         "enable_sticky_image": true,
         "show_product_name": false,
         "bold_bullets_before_colon": true,

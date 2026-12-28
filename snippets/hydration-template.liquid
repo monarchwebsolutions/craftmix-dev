@@ -1153,7 +1153,7 @@
                   {% endif %}
                 {%- when 'text' -%}
                   {%- if block.settings.text != blank -%}
-                    <div class="mb-5 w-full rte{% if show_content_center %} text-center{% endif %}"{{ block.shopify_attributes }}>
+                    <div class="mb-5 w-full rte{% if show_content_center %} text-center{% endif %}"{% if block.settings.one_time_only %} data-one-time-shipping{% endif %} {{ block.shopify_attributes }}>
                       {%- render 'truncate-text', 
                         number_of_lines_shown: block.settings.number_of_lines_shown 
                         blockID: block.id,
@@ -2493,10 +2493,6 @@
     }
   </script>
 {%- endif -%}
-<script defer>
-  // Hide one time shipping line right away
-  document.querySelectorAll('div[id^="ProductInfo-template--"] .mb-5.w-full.rte')[0].style.display = "none";
-</script>
 {% comment %}JS Workaround for sticky .product-media-container |JT|{% endcomment %}
 <script defer>
   document.addEventListener('DOMContentLoaded', () => {

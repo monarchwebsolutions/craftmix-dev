@@ -1,0 +1,20 @@
+{%- comment -%}Only the variant and plan fields used by the buy boxes. All amounts are in cents.{%- endcomment -%}
+[
+  {%- for variant in product.variants -%}
+    {
+      "id": {{ variant.id | json }},
+      "title": {{ variant.title | json }},
+      "price": {{ variant.price | json }},
+      "available": {{ variant.available | json }},
+      "selling_plan_allocations": [
+        {%- for allocation in variant.selling_plan_allocations -%}
+          {
+            "selling_plan_id": {{ allocation.selling_plan.id | json }},
+            "price": {{ allocation.price | json }},
+            "compare_at_price": {{ allocation.compare_at_price | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]

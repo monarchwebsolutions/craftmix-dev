@@ -14,7 +14,7 @@
   // Set product info in JS variable
   window.craftmixSellingPlanProductData = {
     title: {{ product.title | json }},
-    variants: {{ product.variants | json }}
+    variants: {% render 'craftmix-plan-variants', product: product %}
   };
 
   window.craftmixGetSellingPlanVariants = function () {
@@ -99,16 +99,12 @@
       }
     }
     
-    function toggleShippingLine(type){
-      if (type == "subscription"){
-        document.querySelectorAll('div[id^="ProductInfo-template--"] .mb-5.w-full.rte')[1].style.display = "none";
-        document.querySelectorAll('div[id^="ProductInfo-template--"] .mb-5.w-full.rte')[0].style.display = "block";
-      } else if (type == "onetime"){
-        document.querySelectorAll('div[id^="ProductInfo-template--"] .mb-5.w-full.rte')[0].style.display = "none";
-        document.querySelectorAll('div[id^="ProductInfo-template--"] .mb-5.w-full.rte')[1].style.display = "block";
-      }
+    const shippingThreshold = subscribeLabel.closest('[id^="ProductInfo-"]')?.querySelector('[data-one-time-shipping]');
+    function toggleShippingLine() {
+      if (shippingThreshold) shippingThreshold.style.display = subscribeRadio.checked ? "none" : "";
     }
 
+    toggleShippingLine();
     if (subscribeRadio.checked) {
       enableSubOptions();
     } else {
@@ -120,7 +116,7 @@
       if (subscribeRadio.checked) {
         enableSubOptions();
         updateActiveContainerClass();
-        toggleShippingLine("subscription");
+        toggleShippingLine();
       }
     });
 
@@ -128,7 +124,7 @@
       if (oneTimeRadio.checked) {
         disableSubOptions();
         updateActiveContainerClass();
-        toggleShippingLine("onetime");
+        toggleShippingLine();
       }
     });
 
@@ -274,44 +270,10 @@
       return currentVariant || null;
     }
 
-    const sellingPlanMap = {
-      "12 Pack": {
-        "2_weeks": "4672651502",
-        "4_weeks": "4672684270",
-        "6_weeks": "4996727022",
-        "8_weeks": "4672717038",
-      },
-      "18 Pack": {
-        "4_weeks": "4672684270",
-        "6_weeks": "4996727022",
-        "8_weeks": "4672717038",
-      },
-      "24 Pack": {
-        "2_weeks": "4672553198",
-        "4_weeks": "4672585966",
-        "6_weeks": "4996759790",
-        "8_weeks": "4672618734",
-      },
-      "36 Pack": {
-        "2_weeks": "4672454894",
-        "4_weeks": "4672487662",
-        "6_weeks": "4996792558",
-        "8_weeks": "4672520430",
-      },
-      "HappyHourKit": {
-        "2_weeks": "4672651502",
-        "4_weeks": "4672684270",
-        "6_weeks": "4996727022",
-        "8_weeks": "4672717038"
-      }
-    };
+    {% render 'craftmix-selling-plans' %}
 
     function getActiveSubscriptionInterval() {
-      return intervalSelect?.value || null;
-    }
-
-    function getSellingPlanId(variantId, interval) {
-      return sellingPlanMap[variantId]?.[interval] || null;
+      return intervalSelect?.value || "6_weeks";
     }
 
     function removeSellingPlanInput() {
@@ -357,68 +319,30 @@
       }
     }
 
-    function getDiscountRate() {
-      const el = document.querySelector(".discount-1");
-      if (!el) return 0;
-
-      const match = el.textContent.match(/(\d+)%/);
-      if (!match) return 0;
-
-      const percent = parseInt(match[1], 10);
-      return percent / 100;
-    }
+    const subscriptionDiscounts = {
+      "12 Pack": "{{ section.settings.pack_12_subscribe_discount }}",
+      "18 Pack": "{{ section.settings.pack_18_subscribe_discount }}",
+      "24 Pack": "{{ section.settings.pack_24_subscribe_discount }}",
+      "36 Pack": "{{ section.settings.pack_36_subscribe_discount }}"
+    };
 
     function updateSubscribePricing() {
-      console.log("UpdateSubscribePricing triggered... ");
-      const originalPriceContainer = document.getElementById("sub-original-price");
-      const finalPriceContainer = document.getElementById("sub-final-price");
-      if (!originalPriceContainer || !finalPriceContainer) return;
-      const variants = getSellingPlanVariants();
-      if (!Array.isArray(variants) || variants.length === 0) {
-        console.warn("⚠️ Selling plan product data unavailable for subscribe pricing");
-        return;
-      }
-      originalPriceContainer.textContent = "";
-      finalPriceContainer.textContent = "";
-      console.log("textContent set...");
-      syncCurrentVariant();
-      const matchedVariant = variants.find(v => v.title === currentVariant);
-      if (!matchedVariant) {
-        console.warn("⚠️ No matched variant found for subscribe pricing:", currentVariant);
-        return;
-      }
-      console.log("Matched Variant:" + matchedVariant.title);
-      const packCount = parseInt(matchedVariant.title.split(" ")[0], 10);
-      const cents = matchedVariant ? matchedVariant.price : undefined;
-      let discountRate = 0;
+      const variant = getSellingPlanVariants().find(v => v.title === currentVariant);
+      if (!variant || !(variant.title in subscriptionDiscounts)) return;
+      const { base, price, percent } = getSubscriptionPricing(
+        variant, getActiveSubscriptionInterval(), subscriptionDiscounts[variant.title]
+      );
+      const packCount = parseInt(variant.title, 10);
+      const money = cents => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 
-      if (matchedVariant) {
-        const variantToDiscountClass = {
-          "12 Pack": ".sub-discount-1",
-          "18 Pack": ".sub-discount-1b",
-          "24 Pack": ".sub-discount-2",
-          "36 Pack": ".sub-discount-3"
-        };
-
-        const selector = variantToDiscountClass[matchedVariant.title];
-        if (selector) {
-          const el = document.querySelector(selector);
-          const match = el?.textContent.match(/(\d+)%/);
-          if (match) {
-            discountRate = parseInt(match[1], 10) / 100;
-          }
-        }
-      }
-
-      const discountedCents = Math.round(cents * (1 - discountRate));
-      if (discountRate != 0) {
-        document.getElementById("sub-original-price").textContent = (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
-        document.getElementById("sub-final-price").textContent = (discountedCents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
-        document.getElementById("sub-price-per-drink").textContent = `$${(discountedCents / packCount / 100).toFixed(2)}/DRINK`;
-      } else {
-        document.getElementById("sub-final-price").textContent = (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
-        document.getElementById("sub-price-per-drink").textContent = `$${(cents / packCount / 100).toFixed(2)}/DRINK`;
-      }
+      document.getElementById("sub-original-price").textContent = price < base ? money(base) : "";
+      document.getElementById("sub-final-price").textContent = money(price);
+      document.getElementById("sub-price-per-drink").textContent = money(price / packCount) + "/DRINK";
+      const label = document.getElementById("selector-subscription-discount");
+      label.textContent = percent || "";
+      document.getElementById("subscription-discount-percent-sign").hidden = !percent;
+      document.getElementById("benefit-discount-percent").textContent = percent;
+      document.getElementById("benefit-discount").hidden = !percent;
     }
 
     function updateOneTimePricing() {
@@ -470,30 +394,6 @@
       }
     }
 
-    function updateSubscriptionDiscount() {
-      const container = document.getElementById("selector-subscription-discount");
-      const percentSign = document.getElementById("subscription-discount-percent-sign");
-      if (!container || !percentSign) return;
-
-      const variants = getSellingPlanVariants();
-      const variantTitle = variants.find(v => v.title === currentVariant)?.title;
-
-      const discountsByTitle = {
-        "12 Pack": "{{ section.settings.pack_12_subscribe_discount }}",
-        "18 Pack": "{{ section.settings.pack_18_subscribe_discount }}",
-        "24 Pack": "{{ section.settings.pack_24_subscribe_discount }}",
-        "36 Pack": "{{ section.settings.pack_36_subscribe_discount }}"
-      };
-
-      const discount = (variantTitle ? (discountsByTitle[variantTitle] || "") : "").trim();
-      const shouldShow = discount !== "" && discount !== "0";
-
-      container.classList.toggle("is-hidden", !shouldShow);
-      percentSign.classList.toggle("is-hidden", !shouldShow);
-
-      if (shouldShow) container.textContent = discount;
-    }
-
     function allClickUpdates() {
       console.log("allClickUpdates function triggered...");
       syncCurrentVariant();
@@ -501,7 +401,6 @@
       if (currentVariant != "HappyHourKit") {
         updateSubscribePricing();
         updateOneTimePricing();
-        updateSubscriptionDiscount();
       }
       updateSellingPlan();
     }
@@ -527,6 +426,14 @@
   <h5 class="variant-selection-heading">Choose Frequency</h5>
 </div>
 
+{% liquid
+  assign pack_size = product.selected_or_first_available_variant.title | split: ' ' | first
+  if product.handle == '5pm-happy-hour-kit'
+    assign pack_size = '12'
+  endif
+  assign discount_key = 'pack_' | append: pack_size | append: '_subscribe_discount'
+  assign initial_discount = section.settings[discount_key]
+%}
 <div class="selling-plan-selector">
   <!-- Subscription Type Radios -->
   <div class="radio-group">
@@ -546,7 +453,7 @@
 
     <label class="radio-label sub-and-save-container">
       <input type="radio" name="selling_plan" value="subscribe" id="subscribe">
-      <span class="selector-text">Subscribe & Save <span id="selector-subscription-discount">{{ section.settings.pack_36_subscribe_discount }}</span><span id="subscription-discount-percent-sign">%</span></span>
+      <span class="selector-text">Subscribe & Save <span id="selector-subscription-discount">{{ initial_discount }}</span><span id="subscription-discount-percent-sign">%</span></span>
       <div class="plan-selector-price-container">
         {% if product.title == "5PM Happy Hour Kit" %}
           <span id="" class="original-price">{{ all_products['5pm-happy-hour-kit'].price | money }}</span>
@@ -579,7 +486,7 @@
               <img src="https://cdn.shopify.com/s/files/1/2340/1623/files/ic_outline-discount.png?v=1768093323" width=34 height=34 alt="Price tag icon">
             </div>
             <div class="benefit-text">
-              15% off and free shipping on every order
+              <span id="benefit-discount"><span id="benefit-discount-percent">{{ initial_discount }}</span>% off and </span>free shipping on every order
             </div>
           </div>
           <div class="subscription-benefit benefit-2">

@@ -378,137 +378,56 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <script defer>
-  const sellingPlans = {
-    "36 pack": {
-        "4 weeks": "4672487662",
-        "6 weeks": "4996792558",
-        "8 weeks": "4672520430"
-    },
-    "24 pack": {
-        "4 weeks": "4672585966",
-        "6 weeks": "4996759790",
-        "8 weeks": "4672618734"
-    },
-    "12 pack": {
-        "4 weeks": "4672684270",
-        "6 weeks": "4996727022",
-        "8 weeks": "4672717038"
+  document.addEventListener('DOMContentLoaded', () => {
+    {% render 'craftmix-selling-plans' %}
+
+    const root = document.getElementById('shopify-section-{{ section.id }}');
+    const variantsByProduct = {
+      {% for product in collections['new-website-flavors'].products %}
+        {% unless product.tags contains 'price_test' %}
+          "{{ product.id }}": {% render 'craftmix-plan-variants', product: product %},
+        {% endunless %}
+      {% endfor %}
+    };
+    const form = root.querySelector('#add-to-cart-form');
+    const button = form.querySelector('button[type="submit"]');
+    const money = cents => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+
+    function updateSubscription() {
+      const productId = root.querySelector('.flavor-card-container.active')?.dataset.productId;
+      const pack = root.querySelector('.select-quantity-btn.active')?.dataset.pack;
+      const interval = root.querySelector('.select-delivery-btn.active')?.dataset.interval;
+      const variants = variantsByProduct[productId] || [];
+      const variant = variants.find(item => item.title === pack);
+      const pricing = variant && getSubscriptionPricing(variant, interval);
+      const available = Boolean(variant?.available && pricing?.planId);
+      const highestDiscount = Math.max(0, ...variants.map(item =>
+        getSubscriptionPricing(item, interval)?.percent || 0
+      ));
+
+      // Keep the displayed amount and both cart inputs in sync, including on first load.
+      form.elements.id.value = available ? variant.id : '';
+      form.elements.selling_plan.value = available ? pricing.planId : '';
+      button.disabled = !available;
+      root.querySelector('.price-box-comparison .price-1').textContent = pricing ? money(pricing.base) : '';
+      root.querySelector('.price-box-comparison .price-2').textContent = pricing ? money(pricing.price) : '';
+      root.querySelector('.price-per-drink').textContent = pricing ? money(pricing.price / parseInt(pack, 10)) + '/drink' : '';
+      root.querySelector('.atc-button-price').textContent = available ? 'Add to Cart - ' + money(pricing.price) : 'Unavailable';
+      root.querySelector('[data-subscription-benefit]').textContent = pricing?.percent
+        ? 'Save ' + pricing.percent + '% on every order'
+        : 'Free shipping on every subscription order';
+      root.querySelector('[data-subscription-max]').textContent = highestDiscount + '% OFF';
+      root.querySelector('.subscription-savings-badge title').textContent = 'Save up to ' + highestDiscount + '%';
+      root.querySelector('.logo-1').hidden = !highestDiscount;
     }
-  }
 
-  const variantIds = {
-    {% for product in collections['new-website-flavors'].products %}
-      "{{ product.id }}": {
-        {% assign first = true %}
-        {% for v in product.variants %}
-          {% assign title = v.title %}
-          {% if title == '12 Pack' or title == '24 Pack' or title == '36 Pack' %}
-            {% unless first %},{% endunless %}
-            "{{ v.title | downcase }}": "{{ v.id }}"
-            {% assign first = false %}
-          {% endif %}
-        {% endfor %}
-      }{% unless forloop.last %},{% endunless %}
-    {% endfor %}
-  };
-
-  function getActiveProduct() {
-    const activeFlavorCard = document.querySelector(".flavor-card-container.active");
-    return activeFlavorCard ? activeFlavorCard.getAttribute("data-product-id") : "no product";
-  }
-  function getActiveQuantity() {
-    const activeQuantity = document.querySelector(".select-quantity-btn.active");
-    if (!activeQuantity) return "no quantity";
-    let text = "";
-
-    return activeQuantity.firstChild.textContent.trim();
-  }
-
-  function getActiveFrequency() {
-    const activeFrequency = document.querySelector(".select-delivery-btn.active");
-    return activeFrequency ? activeFrequency.innerHTML.trim() : "no frequency";
-  }
-  function getVariantId(product_id, quantity){
-    console.log(product_id)
-    console.log(quantity)
-    console.log('VARIANT ID =', variantIds);
-    return variantIds[product_id][quantity];
-  }
-  function getSellingPlanId(quantity, frequency){
-    console.log(sellingPlans[quantity][frequency])
-    return sellingPlans[quantity][frequency]
-  }
-  function setAtcButton() {
-    // Get the values from the respective functions
-    console.log("Getting active product...");
-    const activeProduct = getActiveProduct();
-    console.log("Getting active quantity...");
-    const activeQuantity = getActiveQuantity();
-    console.log(`ACTIVE QUANTITY = ${activeQuantity}`)
-    console.log("Setting variant id...");
-    const variantId = getVariantId(activeProduct, activeQuantity);
-    console.log(variantId);
-    console.log("Setting selling plan...");
-    const activeFrequency = getActiveFrequency();
-    console.log(`ACTIVE FREQUENCY = ${activeFrequency}`)
-    const sellingPlanId = getSellingPlanId(getActiveQuantity(), getActiveFrequency());
-    console.log(sellingPlanId)
-    console.log("Setting variant input...")
-    // Set the values in the corresponding input fields
-    const variantInput = document.getElementById("subscription-form-variant-id");
-    if (variantInput) variantInput.value = variantId;
-    console.log("Setting selling plan input...")
-    const sellingPlanInput = document.getElementById("subscription-form-selling-plan");
-    if (sellingPlanInput) sellingPlanInput.value = sellingPlanId;
-  }
-  function setPrice(){
-    const totalPriceContainer = document.querySelector('.price-box-comparison .price-1')
-    const finalPriceContainer = document.querySelector('.price-box-comparison .price-2')
-    const pricePerDrinkContainer = document.querySelector('.price-per-drink')
-    const atcButtonPrice = document.querySelector('.atc-button-price')
-    const activeQuantity = getActiveQuantity()
-    const activeProduct = getActiveProduct()
-    let totalPrice
-    let finalPrice
-    let pricePerDrink
-    switch (activeQuantity) {
-      case "12 pack":
-        totalPrice = activeProduct == 8737845772526 ? 16.99 : 14.99;
-        finalPrice = totalPrice * 0.85
-        pricePerDrink = finalPrice/12
-        break;
-      case "24 pack":
-        totalPrice = activeProduct == 8737845772526 ? 33.99 : 29.99;
-        finalPrice = totalPrice * 0.85
-        pricePerDrink = finalPrice/24
-        break;
-      // ... more cases as needed
-      case "36 pack":
-        totalPrice = activeProduct == 8737845772526 ? 50.99 : 44.99;
-        finalPrice = totalPrice * 0.85
-        pricePerDrink = finalPrice/36
-        break;
-      // ... more cases as needed
-    }
-    totalPriceContainer.innerHTML = `$${totalPrice.toFixed(2)}`;
-    finalPriceContainer.innerHTML = `$${finalPrice.toFixed(2)}`;
-    atcButtonPrice.innerHTML = `$${finalPrice.toFixed(2)}`;
-    pricePerDrinkContainer.innerHTML = `$${pricePerDrink.toFixed(2)}/drink`;
-  }
-  document.addEventListener("click", function (event) {
-  if (
-    event.target.closest(".flavor-card") ||
-    event.target.closest(".select-quantity-btn") ||
-    event.target.closest(".select-delivery-btn")
-  ) {
-    setTimeout(() => {
-      setAtcButton();
-      setPrice();
-    }, 100);
-  }
-});
-  
-  
+    root.addEventListener('click', event => {
+      if (event.target.closest('.flavor-card, .select-quantity-btn, .select-delivery-btn')) {
+        updateSubscription();
+      }
+    });
+    updateSubscription();
+  });
 </script>
 <div class="subscriptions">
   <img class="bg-img lemon-bg" width="200" height="auto" src="{{ 'lemon-bg.svg' | asset_url }}" alt="Lemon illustration">
@@ -518,7 +437,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="logo-container">
             <div class="logo logo-1">
-              <img height="90" width="90" src="https://cdn.shopify.com/s/files/1/2340/1623/files/subscribe-and-save-15-badge-min.png?v=1769558829" alt="Always save 15% banner graphic">
+              <svg class="subscription-savings-badge" role="img" aria-labelledby="savings-title-{{ section.id }}" width="90" height="90" viewBox="0 0 90 90" fill="#002657">
+                <title id="savings-title-{{ section.id }}">Save up to 25%</title>
+                <circle cx="45" cy="45" r="44" fill="#82d1f7" stroke="#002657" stroke-width="1.5"/>
+                <defs>
+                  <path id="savings-top-{{ section.id }}" d="M16 45a29 29 0 0 1 58 0"/>
+                  <path id="savings-bottom-{{ section.id }}" d="M9 45a36 36 0 0 0 72 0"/>
+                </defs>
+                <g text-anchor="middle" font-family="Goldplay, sans-serif" font-size="10" font-weight="800" letter-spacing="1">
+                  <text><textPath href="#savings-top-{{ section.id }}" startOffset="50%">SAVE UP TO</textPath></text>
+                  <text><textPath href="#savings-bottom-{{ section.id }}" startOffset="50%" data-subscription-max>25% OFF</textPath></text>
+                </g>
+                <ellipse cx="40" cy="30" rx="14" ry="4"/>
+                <path d="M26 33q14 7 28 0v6q-14 7-28 0zm0 9q14 7 28 0v6q-14 7-28 0zm0 9q14 7 28 0v6q-14 7-28 0z"/>
+                <circle cx="56" cy="53" r="13" stroke="#82d1f7" stroke-width="2"/>
+                <text x="56" y="59" font-family="Goldplay, sans-serif" font-weight="800" font-size="18" fill="#82d1f7" text-anchor="middle">$</text>
+                <path fill="white" d="m63 28 1.5 4.5L69 34l-4.5 1.5L63 40l-1.5-4.5L57 34l4.5-1.5z"/>
+              </svg>
             </div>
 
             <div class="logo logo-2">
@@ -558,12 +493,10 @@ document.addEventListener('DOMContentLoaded', function () {
               <h3 class="subscription-product-title">{{ product.title | replace_first: "2025 - ", "" }}</h3>
               <div class="price-box">
                 <div class="price-box-comparison">
-                  <div class="price-1">$14.99</div>
-                  <div class="price-2">$12.74</div>
+                  <div class="price-1"></div>
+                  <div class="price-2"></div>
                 </div>
-                <div class="price-per-drink">
-                  $1.06/drink
-                </div>
+                <div class="price-per-drink"></div>
               </div>
             </div>
 
@@ -576,9 +509,11 @@ document.addEventListener('DOMContentLoaded', function () {
               <div class="change-flavor-body">
                 <!-- <div class="change-flavor-overlay"></div> -->
                 <ul class="change-flavor-list">
+                  {% assign first_flavor = true %}
                   {% for product in collections['new-website-flavors'].products %}
                     {% unless product.tags contains "price_test" %}
-                    <li class="flavor-card-container {% if forloop.first %}active{% endif %}" data-product-id="{{ product.id }}">
+                    <li class="flavor-card-container {% if first_flavor %}active{% endif %}" data-product-id="{{ product.id }}">
+                      {% assign first_flavor = false %}
                       <div class="flavor-card" data-product-id="{{ product.id }}" data-product-image="{{ product.images.last | img_url: '600x600' }}" data-product-bg="{{ product.metafields.custom.color_3 }}">
                         <img class="flavor-card-image" src="{{ product.images.last | img_url: '300x300' }}" alt="{{ product.images.last.alt}}">
                         {% assign title_length = product.title | size %}
@@ -602,29 +537,24 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="select-quantity">
               <h5 class="select-quantity-heading">Select Quantity</h5>
               <div class="select-quantity-btns">
-                <div class="select-quantity-btn active">12 pack</div>
-                <div class="select-quantity-btn">24 pack</div>
-                <div class="select-quantity-btn">36 pack<span class="most-popular-badge">Most Popular</span></div>
+                <div class="select-quantity-btn active" data-pack="12 Pack">12 pack</div>
+                <div class="select-quantity-btn" data-pack="24 Pack">24 pack</div>
+                <div class="select-quantity-btn" data-pack="36 Pack">36 pack<span class="most-popular-badge">Most Popular</span></div>
               </div>
-              {% comment %} <div class="select-quantity-btns">
-                <div class="quantity-btn-discount">15% Off</div>
-                <div class="quantity-btn-discount">15% Off</div>
-                <div class="quantity-btn-discount">15% Off</div>
-              </div> {% endcomment %}
             </div>
             <div class="select-delivery">
               <h5 class="select-delivery-heading">Deliver Every</h5>
               <div class="select-delivery-btns">
-                <div class="select-delivery-btn active">4 weeks</div>
-                <div class="select-delivery-btn">6 weeks</div>
-                <div class="select-delivery-btn">8 weeks</div>
+                <div class="select-delivery-btn active" data-interval="4_weeks">4 weeks</div>
+                <div class="select-delivery-btn" data-interval="6_weeks">6 weeks</div>
+                <div class="select-delivery-btn" data-interval="8_weeks">8 weeks</div>
               </div>
             </div>
             
             <div class="benifit-checks">
               <div class="benifit">
                 <img src="https://cdn.shopify.com/s/files/1/2340/1623/files/tick-icon.png?v=1739131445" alt="Checkmark icon">
-                Get an always-on discount up to 15% OFF
+                <span data-subscription-benefit aria-live="polite">Save on every order</span>
               </div>
               <div class="benifit">
                 <img src="https://cdn.shopify.com/s/files/1/2340/1623/files/tick-icon.png?v=1739131445" alt="Checkmark icon">
@@ -634,16 +564,16 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="subscription-cta">
               <form action="/cart/add" method="post" id="add-to-cart-form">
                 <!-- Hidden field for the variant ID -->
-                <input id="subscription-form-variant-id" type="hidden" name="id" value="46082712076526">
+                <input id="subscription-form-variant-id" type="hidden" name="id" value="">
               
                 <!-- Hidden field for quantity (change as needed) -->
                 <input type="hidden" name="quantity" value="1">
               
                 <!-- Hidden field for selling plan -->
-                <input id="subscription-form-selling-plan" type="hidden" name="selling_plan" value="4672684270">
+                <input id="subscription-form-selling-plan" type="hidden" name="selling_plan" value="">
               
                 <!-- Submit button -->
-                <button class="primary-cta" type="submit">Add to Cart - <span class="atc-button-price">$12.74</span></button>
+                <button class="primary-cta" type="submit" disabled><span class="atc-button-price">Add to Cart</span></button>
               </form>
               <div class="subscription-atc-sub-text-container">
                 <div class="subscription-atc-sub-text">Always FREE Shipping When You Subscribe</div>
@@ -1250,7 +1180,8 @@ change-flavor-body:active {
   .logo-container {
     gap: 40px;
   }
-  .logo-container .logo img {
+  .logo-container .logo img,
+  .logo-container .subscription-savings-badge {
     width: 76px;
     height: 76px;
   }
@@ -1356,7 +1287,7 @@ change-flavor-body:active {
   ],
   "presets": [
     {
-      "name": "Custom Subscribe Header",
+      "name": "Custom Subscribe Header"
     }
   ]
 }

@@ -4,7 +4,7 @@
 
     <div class="subscribe-card-text">
       <h2>Never get left dry!</h2>
-      <p>Subscribe & save 15% today</p>
+      <p>{{ section.settings.paragraph_text | escape }}</p>
     </div>
     <div class="subscribe-card-cta">
      <a href="/pages/subscriptions" class="subscribe-card-btn">
@@ -198,6 +198,12 @@
         "id": "background_color",
         "label": "Background color",
         "default": "#ffffff"
+      },
+      {
+        "type": "text",
+        "id": "paragraph_text",
+        "label": "Paragraph",
+        "default": "Subscribe & save 15% today"
       },
       {
         "type": "url",

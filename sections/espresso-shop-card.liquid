@@ -16,7 +16,7 @@
       <p>{{ section.settings.paragraph_text | default: 'Free US shipping on orders over $40' }}</p>
     </div>
     <div class="shop-now-card-cta">
-      <a href="/collections/flavors-2024"  class="shop-now-card-btn">
+      <a href="{{ section.settings.shop_now_link | default: '/collections/flavors-2024' | escape }}"  class="shop-now-card-btn">
          {{ section.settings.button_text | default: 'Shop now' }}
       </a>
     </div>

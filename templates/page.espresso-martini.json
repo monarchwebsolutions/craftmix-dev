@@ -184,7 +184,7 @@
         "text_7Rj7NT": {
           "type": "text",
           "settings": {
-            "text": "<p>Add additional information about your product.</p>",
+            "text": "<p>Always FREE Shipping When You Subscribe</p>",
             "number_of_lines_shown": "none",
             "read_more_label": "Read more",
             "see_less_label": "See less"
@@ -193,7 +193,8 @@
         "text_c9xti3": {
           "type": "text",
           "settings": {
-            "text": "<p>Always FREE Shipping When You Subscribe</p>",
+            "text": "<p>Free Shipping on $40 Orders in the USA</p>",
+            "one_time_only": true,
             "number_of_lines_shown": "none",
             "read_more_label": "Read more",
             "see_less_label": "See less"
@@ -228,7 +229,7 @@
         "pack_36_regular_discount": 36,
         "pack_12_subscribe_discount": 15,
         "pack_24_subscribe_discount": 15,
-        "pack_36_subscribe_discount": 15,
+        "pack_36_subscribe_discount": 25,
         "enable_sticky_image": true,
         "show_product_name": false,
         "title_size": 100,
@@ -371,7 +372,7 @@
         "card_background_color": "#fff0bd",
         "card_image": "shopify://shop_images/Img_-_Cocktail_illustration_margin_align-flex-end.svg",
         "heading_text": "Never get left dry!",
-        "paragraph_text": "Subscribe & save 15% today",
+        "paragraph_text": "Subscribe & save up to 25% today",
         "button_text": "Subscribe today - Learn more",
         "shop_now_link": "shopify://pages/subscriptions"
       }

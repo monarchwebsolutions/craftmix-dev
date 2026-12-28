@@ -1,0 +1,54 @@
+{%- comment -%}Shared by the PDP, product landers and subscription builder. Render inside the selector's JS scope.{%- endcomment -%}
+const sellingPlanMap = {
+  "12 Pack": {
+    "2_weeks": "4672651502",
+    "4_weeks": "4672684270",
+    "6_weeks": "4996727022",
+    "8_weeks": "4672717038",
+  },
+  "18 Pack": {
+    "4_weeks": "4672684270",
+    "6_weeks": "4996727022",
+    "8_weeks": "4672717038",
+  },
+  "24 Pack": {
+    "2_weeks": "4672553198",
+    "4_weeks": "4672585966",
+    "6_weeks": "4996759790",
+    "8_weeks": "4672618734",
+  },
+  "36 Pack": {
+    "2_weeks": "4672454894",
+    "4_weeks": "4672487662",
+    "6_weeks": "4996792558",
+    "8_weeks": "4672520430",
+  },
+  "HappyHourKit": {
+    "2_weeks": "4672651502",
+    "4_weeks": "4672684270",
+    "6_weeks": "4996727022",
+    "8_weeks": "4672717038"
+  }
+};
+
+function getSellingPlanId(title, interval) {
+  return sellingPlanMap[title]?.[interval] || null;
+}
+
+function getSubscriptionPricing(variant, interval, fallbackPercent) {
+  const planId = getSellingPlanId(variant.title, interval);
+  const allocation = variant.selling_plan_allocations?.find(
+    plan => String(plan.selling_plan_id) === planId
+  );
+  // Use the exact amount from the same Skio plan sent to Shopify. Only round the label.
+  if (Number.isFinite(allocation?.price)) {
+    const base = allocation.compare_at_price || variant.price;
+    const percent = base > 0 ? Math.max(0, Math.round(100 * (1 - allocation.price / base))) : 0;
+    return { planId, base, price: allocation.price, percent };
+  }
+
+  // PDPs have merchant-configured pack discounts for missing plan data.
+  if (fallbackPercent == null) return null;
+  const percent = Number(fallbackPercent) || 0;
+  return { planId, base: variant.price, price: Math.round(variant.price * (100 - percent) / 100), percent };
+}
