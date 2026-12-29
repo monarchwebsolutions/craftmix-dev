@@ -1,11 +1,17 @@
+{% doc %}
+  Renders a customer video in the product page carousel.
+  @param {metaobject} card - Carousel card with video, thumbnail and optional product.
+  @param {forloop} forloop - Position in the carousel.
+{% enddoc %}
 <div class="custom-review-carousel-card {% if forloop.first %}first-card{% endif %}">
   {% assign video = card.video.value %}
-  {% assign thumbnail = card.thumbnail.value %}
+  {% assign thumbnail = card.thumbnail.value | default: video.preview_image %}
   {% assign linked_product = card.linked_product.value %}
 
   <video class="custom-video-review-carousel-video"
-         src="{{ video.sources[1].url }}"
-         {% if thumbnail %}poster="{{ thumbnail | image_url }}"{% endif %}
+         preload="none"
+         data-pdp-video-src="{{ video.sources[1].url | escape }}"
+         {% if thumbnail %}data-poster="{{ thumbnail | image_url: width: 664 | escape }}"{% endif %}
          playsinline loop>
          {% if card.captions_title != blank %}
             <track
@@ -32,7 +38,6 @@
       class="cc-toggle"
       aria-pressed="false"
       aria-label="Turn captions on"
-      data-cc-src="{{ block.settings.captions_title | asset_url }}"
     >
       CC
     </button>

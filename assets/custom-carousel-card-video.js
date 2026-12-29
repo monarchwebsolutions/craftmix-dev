@@ -72,6 +72,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       pauseAllOtherVideos(video);
 
+      if (video.dataset.pdpVideoSrc) {
+        video.src = video.dataset.pdpVideoSrc;
+        delete video.dataset.pdpVideoSrc;
+      }
+
       // Respect user preference when starting playback
       const prefMuted = card.dataset.userMuted === "true";
       video.muted = prefMuted;
@@ -82,6 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
           playBtn.style.display = "none";
         })
         .catch((err) => {
+          if (err.name === "AbortError") return;
+
           // If unmuted play is blocked, fall back to muted and persist preference
           video.muted = true;
           card.dataset.userMuted = "true";
