@@ -1,33 +1,4 @@
 <script defer>
-// Wrap in a DOMContentLoaded event in case script is in the <head>
-document.addEventListener('DOMContentLoaded', function () {
-  const cartIcon = document.querySelector('a#cart-icon');
-
-  if (!cartIcon) return;
-
-  const originalHref = cartIcon.getAttribute('href');
-
-  // ✅ IMMEDIATELY disable the cart
-  cartIcon.removeAttribute('href');
-  // cartIcon.classList.add('cart-temp-disabled');
-  cartIcon.style.pointerEvents = 'none';
-  // cartIcon.style.opacity = '0.5';
-  cartIcon.title = 'Cart loading...';
-
-  // ✅ Re-enable after 2 seconds
-  setTimeout(() => {
-    cartIcon.setAttribute('href', originalHref);
-    // cartIcon.classList.remove('cart-temp-disabled');
-    cartIcon.style.pointerEvents = '';
-    // cartIcon.style.opacity = '';
-    cartIcon.removeAttribute('title');
-
-    console.log('✅ Cart link re-enabled after delay');
-  }, 2000);
-});
-
-</script>
-<script defer>
  document.addEventListener("DOMContentLoaded", function () {
     const customCheckmarkSVG = `
         <svg width="9" height="8" viewBox="0 0 9 8" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -364,15 +335,13 @@ document.addEventListener('keydown', (e) => {
               {%- endif -%}
               {%- unless settings.hide_cart -%}
                 <div class="header-icon-cart cursor-pointer relative flex items-center">
-                  <a 
+                  <a
                     id="cart-icon"
                     href="{{ routes.cart_url }}"
-                    class="relative flex items-center cart-temp-disabled"              
-                    
-                    :class="$store.xMiniCart.open && 'pointer-events-none'"
-                    aria-controls="CartDrawer"
-                    aria-expanded="false"
-                    aria-label="icon-cart"
+                    class="relative flex items-center"
+                    aria-haspopup="dialog"
+                    aria-controls="rebuy-cart"
+                    aria-label="Cart"
                   >
                     <span class="w-11 h-10 pl-3 inline-block pr-2.5 pt-2.5 pb-2">
                       {% render 'icon-cart-all', icon: settings.cart_icon %}
@@ -516,22 +485,13 @@ document.addEventListener('keydown', (e) => {
           {% endunless %}
           {%- unless settings.hide_cart -%}
             <div class="header-icon-cart cursor-pointer relative flex items-center lg:mr-1 rtl:lg:ml-1 rtl:lg:mr-0">
-              <a 
+              <a
                 id="cart-icon"
-                href="{{ routes.cart_url }}"              {# fallback if JS fails #}
-                data-rebuy-cart-toggle                   {# Rebuy binding #}
+                href="{{ routes.cart_url }}"
                 class="relative flex items-center"
-                :class="$store.xMiniCart.open && 'pointer-events-none'"
-                aria-controls="CartDrawer"
-                aria-expanded="false"
-                aria-label="icon-cart"
-                @click.prevent="
-                  if (window.Rebuy && Rebuy.SmartCart) {
-                    Rebuy.SmartCart.show()
-                  } else {
-                    $store.xMiniCart.open = true
-                  }
-                "
+                aria-haspopup="dialog"
+                aria-controls="rebuy-cart"
+                aria-label="Cart"
               >
                 <span class="cart-icon-container w-11 h-10 pl-3 inline-block pr-2.5 pt-2.5 pb-2" alt="Cart icon">
                   {% render 'icon-cart-all', icon: settings.cart_icon %}
@@ -944,8 +904,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // 4) If your Alpine store toggles drawer open, resync right after open click
   // (This is defensive, in case open triggers DOM replacement)
   document.addEventListener("click", (e) => {
-    const trigger = e.target.closest('button[@click], button#mobile-navigation');
-    if (!trigger) return;
+    const trigger = e.target.closest('button');
+    if (!trigger || (trigger.id !== 'mobile-navigation' && !trigger.hasAttribute('@click'))) return;
     setTimeout(syncAll, 0);
   }, true);
 });

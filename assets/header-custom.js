@@ -39,24 +39,17 @@
   }
 
   // -----------------------------
-  // 1) Cart icon "disable for 2s"
+  // 1) Header cart: keep Shopify's link usable while Smart Cart loads.
   // -----------------------------
-  function initCartIconDelay() {
-    const cartIcon = qs('a#cart-icon');
-    if (!cartIcon) return;
+  function openHeaderCart(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-    const originalHref = cartIcon.getAttribute('href');
-    if (!originalHref) return;
+    const cart = window.Rebuy?.SmartCart;
+    if (typeof cart?.show !== 'function' || !qs('#rebuy-cart .rebuy-cart__flyout')) return;
 
-    cartIcon.removeAttribute('href');
-    cartIcon.style.pointerEvents = 'none';
-    cartIcon.title = 'Cart loading...';
-
-    setTimeout(() => {
-      cartIcon.setAttribute('href', originalHref);
-      cartIcon.style.pointerEvents = '';
-      cartIcon.removeAttribute('title');
-    }, 2000);
+    // Only cancel navigation after Rebuy accepts the click.
+    cart.show();
+    event.preventDefault();
   }
 
   // -----------------------------
@@ -617,7 +610,7 @@
   // Boot
   // -----------------------------
   document.addEventListener('DOMContentLoaded', () => {
-    initCartIconDelay();
+    qsa('.header-icon-cart a[href]').forEach((link) => link.addEventListener('click', openHeaderCart));
     initMegaMenuOverlay();
     initEscapeClosesDropdowns();
     initMobileDrawerFocus();
