@@ -101,6 +101,9 @@
       "name": "Espresso Nutrition",
       "settings": {
         "product": "espresso-martini",
+        "espresso_martini_wave_lottie_file": "wave-divider-right-to-left-2400px-brown.json",
+        "default_wave_lottie_file": "wave-divider-right-to-left-2400px-fee9e8.json",
+        "reverse_wave_animation": false,
         "background_color": "#fff9f5",
         "decor_right": "shopify://shop_images/pink-umbrella.svg_fill.png",
         "decor_right_mobile_top": 17,
@@ -185,6 +188,7 @@
           "type": "text",
           "settings": {
             "text": "<p>Always FREE Shipping When You Subscribe</p>",
+            "one_time_only": false,
             "number_of_lines_shown": "none",
             "read_more_label": "Read more",
             "see_less_label": "See less"
@@ -220,13 +224,14 @@
       "name": "Main product LP",
       "settings": {
         "section_id": "buy-box",
+        "wave_lottie_file": "wave-divider-left-to-right-2400px-light-blue.json",
         "lp_product": "espresso-martini",
         "section_background_color": "#f4ddc8",
         "hide_sub_discounts": true,
         "hide_ot_discounts": false,
         "pack_12_regular_discount": 0,
         "pack_24_regular_discount": 0,
-        "pack_36_regular_discount": 36,
+        "pack_36_regular_discount": 25,
         "pack_12_subscribe_discount": 15,
         "pack_24_subscribe_discount": 15,
         "pack_36_subscribe_discount": 25,
