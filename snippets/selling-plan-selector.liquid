@@ -383,7 +383,11 @@
         }
       }
 
-      const discountedCents = Math.round(cents * (1 - discountRate));
+      // The one-time 36-pack offer drops fractional cents from the discount in the cart.
+      const is36PackPromo = matchedVariant.title === "36 Pack" && discountRate === 0.25;
+      const discountedCents = is36PackPromo
+        ? cents - Math.floor(cents * discountRate)
+        : Math.round(cents * (1 - discountRate));
       if (discountRate != 0) {
         document.getElementById("ot-original-price").textContent = (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
         document.getElementById("ot-final-price").textContent = (discountedCents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
