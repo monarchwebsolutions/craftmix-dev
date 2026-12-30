@@ -183,18 +183,11 @@
       endif
     -%}
     {%- capture cm_cfh -%}{{ content_for_header }}{%- endcapture -%}
-    {%- if show_stamped_reviews -%}
-      {{ cm_cfh }}
-      {%- unless cm_cfh contains 'cdn-stamped-io.azureedge.net' or cm_cfh contains 'cdn1.stamped.io' -%}
-        <script src="https://cdn1.stamped.io/files/widget.min.js" defer></script>
-      {%- endunless -%}
-    {%- else -%}
-      {%- comment -%}Strip only the Stamped widget entry from Shopify's injected script list.{%- endcomment -%}
-      {%- assign stamped_widget = '"https:\/\/cdn-stamped-io.azureedge.net\/files\/widget.min.js?shop=craftmix.myshopify.com"' -%}
-      {%- assign stamped_first = stamped_widget | append: ',' -%}
-      {%- assign stamped_last = stamped_widget | prepend: ',' -%}
-      {{ cm_cfh | remove: stamped_first | remove: stamped_last | remove: stamped_widget }}
-    {%- endif -%}
+    {%- comment -%}Strip only the Stamped widget entry from Shopify's injected script list.{%- endcomment -%}
+    {%- assign stamped_widget = '"https:\/\/cdn-stamped-io.azureedge.net\/files\/widget.min.js?shop=craftmix.myshopify.com"' -%}
+    {%- assign stamped_first = stamped_widget | append: ',' -%}
+    {%- assign stamped_last = stamped_widget | prepend: ',' -%}
+    {{ cm_cfh | remove: stamped_first | remove: stamped_last | remove: stamped_widget }}
     {{ settings.additional_head }}
     <style>
       /* for klayvio discount widget */
@@ -438,6 +431,7 @@
       Supports both modern browsers (via CSS :has) and Firefox (via JS class fallback).
     {%- endcomment -%}
     {% if show_stamped_reviews %}
+      <script src="https://cdn1.stamped.io/files/widget.min.js" defer></script>
       <script>
         document.addEventListener('DOMContentLoaded', function () {
           const stamped = document.querySelector('#stamped-reviews-widget[data-widget-type="full-page"]');
