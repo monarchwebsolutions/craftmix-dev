@@ -174,7 +174,27 @@
     {% elsif template == 'page.faq' %}
       <link rel="preload" as="image" href="{{ 'faq-main-hero-img.png' | asset_url }}">
     {% endif %}
-    {{ content_for_header }} 
+    {%- liquid
+      assign show_stamped_reviews = false
+      if request.page_type == 'page'
+        if template.suffix == 'reviews-2025' or page.handle == 'reviews' or page.handle == 'reviews-2025'
+          assign show_stamped_reviews = true
+        endif
+      endif
+    -%}
+    {%- capture cm_cfh -%}{{ content_for_header }}{%- endcapture -%}
+    {%- if show_stamped_reviews -%}
+      {{ cm_cfh }}
+      {%- unless cm_cfh contains 'cdn-stamped-io.azureedge.net' or cm_cfh contains 'cdn1.stamped.io' -%}
+        <script src="https://cdn1.stamped.io/files/widget.min.js" defer></script>
+      {%- endunless -%}
+    {%- else -%}
+      {%- comment -%}Strip only the Stamped widget entry from Shopify's injected script list.{%- endcomment -%}
+      {%- assign stamped_widget = '"https:\/\/cdn-stamped-io.azureedge.net\/files\/widget.min.js?shop=craftmix.myshopify.com"' -%}
+      {%- assign stamped_first = stamped_widget | append: ',' -%}
+      {%- assign stamped_last = stamped_widget | prepend: ',' -%}
+      {{ cm_cfh | remove: stamped_first | remove: stamped_last | remove: stamped_widget }}
+    {%- endif -%}
     {{ settings.additional_head }}
     <style>
       /* for klayvio discount widget */
@@ -271,7 +291,19 @@
     }());
     </script>
 
-<!-- /OneText SDK --></head>
+<!-- /OneText SDK -->
+<style id="cm-static-reviews-css">
+.cm-sr-stars{position:relative;display:inline-block;font-size:18px;line-height:1;letter-spacing:1px;vertical-align:middle}
+.cm-sr-stars--sm{font-size:15px}
+.cm-sr-stars--lg{font-size:22px;letter-spacing:2px}
+.cm-sr-stars-bg{color:rgba(0,38,87,.2)}
+.cm-sr-stars-fill{position:absolute;top:0;left:0;overflow:hidden;white-space:nowrap;color:#002657}
+.cm-static-pdp-badge{display:inline-flex;align-items:center;gap:6px;margin:8px 0 4px;color:#002657;font-family:'Goldplay',sans-serif;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.cm-static-pdp-badge:hover .cm-sr-count{text-decoration:underline}
+.cm-static-pdp-badge .cm-sr-count{font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.cm-static-inline-badge{display:inline-flex;align-items:center;gap:5px;color:#002657;font-family:'Goldplay',sans-serif;font-size:13px;font-weight:700}
+</style>
+  </head>
   <body
     class="gradient scrollbar-body overflow-x-hidden text-[{{ settings.text_base_size | times: 0.007875 }}rem] md:text-[{{ settings.text_base_size | times: 0.00875 }}rem]{% if settings.lang_direction contains request.locale.iso_code %} rtl{% endif %}"
     x-data="{ runDispatch: true }"
@@ -395,10 +427,6 @@
     {%- endif -%}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
     <script src="{{ 'vendors.js' | asset_url }}" defer></script>
-    <script src="https://cdn1.stamped.io/files/widget.min.js" defer></script>
-    <script>
-      console.log('[Stamped Debug] This theme.liquid is definitely loading.');
-    </script>
     <script>
       window.addEventListener("load", (event) => {
         deferScriptLoad('instant.page', '{{ 'instant.page.v5.1.1.js' | asset_url }}', () => {}, true);
@@ -408,9 +436,8 @@
     {%- comment -%}
       Adds a background color to the section containing the Stamped full-page reviews widget.
       Supports both modern browsers (via CSS :has) and Firefox (via JS class fallback).
-      This script runs only on product pages and the /pages/reviews page.
     {%- endcomment -%}
-    {% if template contains 'product' or template == 'page.reviews' %}
+    {% if show_stamped_reviews %}
       <script>
         document.addEventListener('DOMContentLoaded', function () {
           const stamped = document.querySelector('#stamped-reviews-widget[data-widget-type="full-page"]');

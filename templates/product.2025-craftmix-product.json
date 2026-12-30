@@ -384,7 +384,8 @@
       ],
       "settings": {
         "include_margins": true
-      }
+      },
+      "disabled": true
     },
     "custom_pdp_review_main_mBXy6z": {
       "type": "custom-pdp-review-main",
@@ -403,7 +404,8 @@
         "show_section_divider_mobile": false,
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0
-      }
+      },
+      "disabled": true
     },
     "17441149965a0b3575": {
       "type": "apps",
@@ -424,7 +426,8 @@
       ],
       "settings": {
         "include_margins": true
-      }
+      },
+      "disabled": true
     },
     "17435417519e5d1ab5": {
       "type": "apps",
@@ -457,7 +460,8 @@
       "custom_css": [],
       "settings": {
         "include_margins": true
-      }
+      },
+      "disabled": true
     },
     "why_craftmix_card_x9pJjk": {
       "type": "why-craftmix-card",

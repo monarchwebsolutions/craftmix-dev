@@ -367,6 +367,7 @@ nav ul.pagination li:active a {
 
 {% javascript %}
   document.addEventListener("DOMContentLoaded", function () {
+    if (!document.getElementById("custom-reviews")) return;
     const productId = "{{ product.id }}"; 
     const apiKey = "pubkey-h1PPDjY5cY7uYdSLPag1Hy61c4mXa3"; 
     const storeUrl = "craftmix.myshopify.com"; 

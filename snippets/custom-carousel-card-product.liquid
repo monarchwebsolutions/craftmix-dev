@@ -12,15 +12,7 @@
              style="background-color: {{ product.metafields.custom.color_3 | default: '#f8f3fa' }};">
              
           <div class="flavor-carousel-product-card-info">
-            <div class="flavor-carousel-product-card-stars">
-              <img src="{{ 'stars-dark.svg' | asset_url }}" width="105" height="18" class="stars" alt="Review stars">
-              <p class="carousel-review-average">5.0</p>
-            </div>
-             <div 
-              class="stamped-product-reviews-badge" 
-              data-id="{{ product.id }}" 
-              style="display: none;">
-            </div>
+            {% render 'static-review-badge', product: product, mode: 'carousel' %}
             <h3 class="flavor-carousel-product-card-title">{{ product.title | replace_first: "2025 - ", "" }}</h3>
           </div>
 

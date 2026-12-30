@@ -1,0 +1,113 @@
+{%- comment -%} CRO - static reviews 2026-12: 5-page static review list (30 real Craftmix.com reviews, 6/page) {%- endcomment -%}
+{%- assign sr_fam = handle -%}
+{%- case handle -%}
+  {%- when 'black-cherry-old-fashioned-24-pack' -%}{%- assign sr_fam = 'black-cherry-old-fashioned' -%}
+  {%- when 'black-cherry-old-fashioned-36-pack' -%}{%- assign sr_fam = 'black-cherry-old-fashioned' -%}
+  {%- when 'blood-orange-mai-tai-24-pack' -%}{%- assign sr_fam = 'blood-orange-mai-tai' -%}
+  {%- when 'blood-orange-mai-tai-36-pack' -%}{%- assign sr_fam = 'blood-orange-mai-tai' -%}
+  {%- when 'blueberry-lemonade-24-pack' -%}{%- assign sr_fam = 'blueberry-lemonade' -%}
+  {%- when 'blueberry-lemonade-36-pack' -%}{%- assign sr_fam = 'blueberry-lemonade' -%}
+  {%- when 'classic-margarita-24-pack' -%}{%- assign sr_fam = 'classic-margarita' -%}
+  {%- when 'classic-margarita-36-pack' -%}{%- assign sr_fam = 'classic-margarita' -%}
+  {%- when 'copy-of-copy-of-strawberry-mule-36-pack' -%}{%- assign sr_fam = 'strawberry-mule' -%}
+  {%- when 'copy-of-mint-mojito-36-pack' -%}{%- assign sr_fam = 'mint-mojito' -%}
+  {%- when 'copy-of-passionfruit-paloma-24' -%}{%- assign sr_fam = 'passionfruit-paloma' -%}
+  {%- when 'copy-of-strawberry-mule-24-pack' -%}{%- assign sr_fam = 'strawberry-mule' -%}
+  {%- when 'cozy-hot-chocolate-24-pack' -%}{%- assign sr_fam = 'cozy-hot-chocolate' -%}
+  {%- when 'cozy-hot-chocolate-36-pack' -%}{%- assign sr_fam = 'cozy-hot-chocolate' -%}
+  {%- when 'cranberry-vanilla-24-pack' -%}{%- assign sr_fam = 'cranberry-vanilla' -%}
+  {%- when 'cranberry-vanilla-36-pack' -%}{%- assign sr_fam = 'cranberry-vanilla' -%}
+  {%- when 'espresso-martini-24-pack' -%}{%- assign sr_fam = 'espresso-martini' -%}
+  {%- when 'espresso-martini-36-pack' -%}{%- assign sr_fam = 'espresso-martini' -%}
+  {%- when 'holiday-variety-24-pack' -%}{%- assign sr_fam = 'holiday-variety' -%}
+  {%- when 'holiday-variety-36-pack' -%}{%- assign sr_fam = 'holiday-variety' -%}
+  {%- when 'holiday-variety-36-welcome-kit' -%}{%- assign sr_fam = 'holiday-variety' -%}
+  {%- when 'mango-margarita-24-pack' -%}{%- assign sr_fam = 'mango-margarita' -%}
+  {%- when 'mango-margarita-36-pack' -%}{%- assign sr_fam = 'mango-margarita' -%}
+  {%- when 'margarita-variety-24-pack' -%}{%- assign sr_fam = 'margarita-variety' -%}
+  {%- when 'margarita-variety-36-pack' -%}{%- assign sr_fam = 'margarita-variety' -%}
+  {%- when 'mint-mojito-24-pack' -%}{%- assign sr_fam = 'mint-mojito' -%}
+  {%- when 'passionfruit-paloma-36-pack' -%}{%- assign sr_fam = 'passionfruit-paloma' -%}
+  {%- when 'skinny-margarita-24-pack' -%}{%- assign sr_fam = 'skinny-margarita' -%}
+  {%- when 'skinny-margarita-36-pack' -%}{%- assign sr_fam = 'skinny-margarita' -%}
+  {%- when 'spiked-apple-cider-24-pack' -%}{%- assign sr_fam = 'spiked-apple-cider' -%}
+  {%- when 'spiked-apple-cider-36-pack' -%}{%- assign sr_fam = 'spiked-apple-cider' -%}
+  {%- when 'spiked-apple-cider-3rd-party' -%}{%- assign sr_fam = 'spiked-apple-cider' -%}
+  {%- when 'variety-36-welcome-kit' -%}{%- assign sr_fam = 'variety-pack' -%}
+  {%- when 'variety-bundle-24' -%}{%- assign sr_fam = 'variety-pack' -%}
+  {%- when 'variety-bundle-36' -%}{%- assign sr_fam = 'variety-pack' -%}
+  {%- when 'variety-pack-24-pack' -%}{%- assign sr_fam = 'variety-pack' -%}
+  {%- when 'variety-pack-36-pack' -%}{%- assign sr_fam = 'variety-pack' -%}
+{%- endcase -%}
+<div class="cm-rv-wrap" data-per-page="6" data-max="30">
+  <ul class="cm-rv-list" id="cm-rv-list" tabindex="-1" aria-label="Customer reviews">
+{%- case sr_fam -%}
+  {%- when '5pm-happy-hour-kit' -%}{%- render 'sr-own-5pm-happy-hour-kit' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'black-cherry-old-fashioned' -%}{%- render 'sr-own-black-cherry-old-fashioned' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'blood-orange-mai-tai' -%}{%- render 'sr-own-blood-orange-mai-tai' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'bloody-mary' -%}{%- render 'sr-own-bloody-mary' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'blueberry-lemonade' -%}{%- render 'sr-own-blueberry-lemonade' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'classic-margarita' -%}{%- render 'sr-own-classic-margarita' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'cozy-hot-chocolate' -%}{%- render 'sr-own-cozy-hot-chocolate' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'cranberry-vanilla' -%}{%- render 'sr-own-cranberry-vanilla' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'espresso-martini' -%}{%- render 'sr-own-espresso-martini' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'holiday-variety' -%}{%- render 'sr-own-holiday-variety' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'lemonade-variety' -%}{%- render 'sr-own-lemonade-variety' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'mango-margarita' -%}{%- render 'sr-own-mango-margarita' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'margarita-variety' -%}{%- render 'sr-own-margarita-variety' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'mint-mojito' -%}{%- render 'sr-own-mint-mojito' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'passionfruit-paloma' -%}{%- render 'sr-own-passionfruit-paloma' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'skinny-margarita' -%}{%- render 'sr-own-skinny-margarita' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'spiked-apple-cider' -%}{%- render 'sr-own-spiked-apple-cider' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'strawberry-mule' -%}{%- render 'sr-own-strawberry-mule' -%}{%- render 'sr-store-pool' -%}
+  {%- when 'variety-pack' -%}{%- render 'sr-own-variety-pack' -%}
+  {%- else -%}{%- render 'sr-store-pool' -%}
+{%- endcase -%}
+  </ul>
+  <nav class="cm-rv-pager" id="cm-rv-pager" aria-label="Review pages"></nav>
+</div>
+<script>
+(function(){
+  var wrap = document.querySelector('.cm-rv-wrap');
+  var list = document.getElementById('cm-rv-list');
+  var pager = document.getElementById('cm-rv-pager');
+  if (!wrap || !list || !pager) return;
+  var per = Number(wrap.dataset.perPage), maxN = Number(wrap.dataset.max);
+  var seen = {};
+  var items = [];
+  Array.prototype.slice.call(list.children).forEach(function(li){
+    var id = li.getAttribute('data-rid');
+    if ((id && seen[id]) || items.length >= maxN) { li.remove(); return; }
+    if (id) seen[id] = 1;
+    items.push(li);
+  });
+  var totalPages = Math.max(1, Math.ceil(items.length / per));
+  var current = 1;
+  function render(page, scroll){
+    current = Math.min(Math.max(1, page), totalPages);
+    var start = (current - 1) * per, end = start + per;
+    for (var i = 0; i < items.length; i++) {
+      items[i].hidden = !(i >= start && i < end);
+    }
+    var html = '<button type="button" class="cm-rv-nav" data-p="'+(current-1)+'"'+(current===1?' disabled':'')+' aria-label="Previous page">&#8249; Prev</button>';
+    for (var p = 1; p <= totalPages; p++) {
+      html += '<button type="button" class="cm-rv-pg'+(p===current?' is-active':'')+'" data-p="'+p+'" aria-label="Page '+p+'"'+(p===current?' aria-current="page"':'')+'>'+p+'</button>';
+    }
+    html += '<button type="button" class="cm-rv-nav" data-p="'+(current+1)+'"'+(current===totalPages?' disabled':'')+' aria-label="Next page">Next &#8250;</button>';
+    pager.innerHTML = html;
+    list.setAttribute('aria-label', 'Customer reviews, page ' + current + ' of ' + totalPages);
+    if (scroll) {
+      // The clicked button has been replaced. Keep keyboard users with the new reviews.
+      list.focus({ preventScroll: true });
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      list.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
+    }
+  }
+  pager.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-p]');
+    if (!btn || btn.disabled || btn.hasAttribute('aria-current')) return;
+    render(parseInt(btn.getAttribute('data-p'), 10), true);
+  });
+  render(1, false);
+})();
+</script>

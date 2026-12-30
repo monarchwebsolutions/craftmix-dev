@@ -196,6 +196,7 @@
     },
     "review_test_section_mLyAUC": {
       "type": "review-test-section",
+      "disabled": true,
       "settings": {
         "heading": "Always Save Never Run Out"
       }
@@ -253,7 +254,7 @@
       }
     },
     "custom_review_section_KqUFNc": {
-      "type": "custom-review-section",
+      "type": "custom-pdp-review-main",
       "settings": {}
     },
     "marquee_divider_GHGm3j": {
@@ -329,7 +330,8 @@
       ],
       "settings": {
         "include_margins": true
-      }
+      },
+      "disabled": true
     }
   },
   "order": [

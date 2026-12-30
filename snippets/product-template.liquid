@@ -424,16 +424,7 @@
                   <div class="from-lowest-price">
                     From {{ product.price_min | money }}
                   </div>
-                  <div 
-                    class="stamped-product-reviews-badge stamped-main-badge"
-                    data-id="{{ product.id }}"
-                    data-product-sku="{{ product.selected_or_first_available_variant.sku }}"
-                    data-product-title="{{ product.title | escape }}"
-                    data-product-type="{{ product.type }}"
-                    style="display: block;"
-                    tabindex="0"
-                  >
-                  </div>
+                  {% render 'static-review-badge', product: product, mode: 'pdp' %}
                   <div class="product-brief">
                     <p class="make-a-delicious">Make a delicious, flavorful {% if product.metafields.custom.variety_pack_products.value != blank %}cocktail{% else %}{{ product.title }}{% endif %} in 30 seconds,</p>
                     {% if product.metafields.custom.just_add != blank %}
@@ -2619,62 +2610,6 @@
       el.click();
     }
   });
-</script>
-<script defer>
-  function jumpToReviewsAndFocus() {
-    const section = document.querySelector('.custom-review-section');
-    if (!section) return;
-
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    const focusSelector = '#stamped-reviews-widget .stamped-products-reviews-title a[href], #stamped-reviews-widget .stamped-pagination a[tabindex="0"]';
-
-    // Wait until scrolling stops (scroll position stable for a few frames)
-    let lastY = window.scrollY;
-    let stableFrames = 0;
-
-    function afterScrollSettles() {
-      const y = window.scrollY;
-
-      if (Math.abs(y - lastY) < 2) {
-        stableFrames += 1;
-      } else {
-        stableFrames = 0;
-        lastY = y;
-      }
-
-      if (stableFrames >= 6) {
-        const target = document.querySelector(focusSelector);
-
-        if (target) {
-          target.focus({ preventScroll: true });
-        } else {
-          // Fallback: focus the widget container so focus definitely moves
-          const widget = document.getElementById('stamped-reviews-widget');
-          if (widget) {
-            widget.setAttribute('tabindex', '-1');
-            widget.focus({ preventScroll: true });
-          }
-        }
-        return;
-      }
-
-      requestAnimationFrame(afterScrollSettles);
-    }
-
-    requestAnimationFrame(afterScrollSettles);
-  }
-
-  document.addEventListener('keydown', (e) => {
-    const trigger = document.activeElement?.closest('.stamped-product-reviews-badge');
-    if (!trigger) return;
-
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      jumpToReviewsAndFocus();
-    }
-  });
-
 </script>
 {% comment %}
 

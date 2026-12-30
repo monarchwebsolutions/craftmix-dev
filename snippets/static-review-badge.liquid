@@ -1,0 +1,357 @@
+{%- comment -%}
+  CRO - static reviews 2026-12 (live)
+  Static combined Amazon + Craftmix.com (Stamped.io) star rating & review count badge.
+  Items under 4.0 stars or with 0 reviews are intentionally kept at no reviews yet (badge hidden).
+  Modes: 'pdp', 'card', 'carousel', 'inline', 'header'
+{%- endcomment -%}
+{%- assign sr_handle = product.handle | default: '' -%}
+{%- assign sr_count = 0 -%}
+{%- assign sr_count_fmt = '0' -%}
+{%- assign sr_rating = '0.0' -%}
+{%- assign sr_source = '' -%}
+{%- case sr_handle -%}
+  {%- when 'blood-orange-mai-tai-24-pack' -%}
+    {%- assign sr_count = 78 -%}
+    {%- assign sr_count_fmt = '78' -%}
+    {%- assign sr_rating = '4.0' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'blood-orange-mai-tai-36-pack' -%}
+    {%- assign sr_count = 79 -%}
+    {%- assign sr_count_fmt = '79' -%}
+    {%- assign sr_rating = '4.0' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'copy-of-strawberry-mule-24-pack' -%}
+    {%- assign sr_count = 76 -%}
+    {%- assign sr_count_fmt = '76' -%}
+    {%- assign sr_rating = '4.3' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'copy-of-copy-of-strawberry-mule-36-pack' -%}
+    {%- assign sr_count = 76 -%}
+    {%- assign sr_count_fmt = '76' -%}
+    {%- assign sr_rating = '4.3' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'copy-of-passionfruit-paloma-24' -%}
+    {%- assign sr_count = 66 -%}
+    {%- assign sr_count_fmt = '66' -%}
+    {%- assign sr_rating = '4.7' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'mint-mojito-24-pack' -%}
+    {%- assign sr_count = 137 -%}
+    {%- assign sr_count_fmt = '137' -%}
+    {%- assign sr_rating = '4.2' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'passionfruit-paloma-36-pack' -%}
+    {%- assign sr_count = 68 -%}
+    {%- assign sr_count_fmt = '68' -%}
+    {%- assign sr_rating = '4.7' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'copy-of-mint-mojito-36-pack' -%}
+    {%- assign sr_count = 138 -%}
+    {%- assign sr_count_fmt = '138' -%}
+    {%- assign sr_rating = '4.2' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'variety-pack-24-pack' -%}
+    {%- assign sr_count = 1715 -%}
+    {%- assign sr_count_fmt = '1,715' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'variety-pack-36-pack' -%}
+    {%- assign sr_count = 1787 -%}
+    {%- assign sr_count_fmt = '1,787' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'mango-margarita-24-pack' -%}
+    {%- assign sr_count = 59 -%}
+    {%- assign sr_count_fmt = '59' -%}
+    {%- assign sr_rating = '4.5' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'mango-margarita-36-pack' -%}
+    {%- assign sr_count = 61 -%}
+    {%- assign sr_count_fmt = '61' -%}
+    {%- assign sr_rating = '4.5' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'espresso-martini-24-pack' -%}
+    {%- assign sr_count = 356 -%}
+    {%- assign sr_count_fmt = '356' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'espresso-martini-36-pack' -%}
+    {%- assign sr_count = 359 -%}
+    {%- assign sr_count_fmt = '359' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'classic-margarita-24-pack' -%}
+    {%- assign sr_count = 115 -%}
+    {%- assign sr_count_fmt = '115' -%}
+    {%- assign sr_rating = '4.3' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'classic-margarita-36-pack' -%}
+    {%- assign sr_count = 116 -%}
+    {%- assign sr_count_fmt = '116' -%}
+    {%- assign sr_rating = '4.3' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'skinny-margarita-24-pack' -%}
+    {%- assign sr_count = 107 -%}
+    {%- assign sr_count_fmt = '107' -%}
+    {%- assign sr_rating = '4.0' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'skinny-margarita-36-pack' -%}
+    {%- assign sr_count = 108 -%}
+    {%- assign sr_count_fmt = '108' -%}
+    {%- assign sr_rating = '4.0' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'black-cherry-old-fashioned-24-pack' -%}
+    {%- assign sr_count = 76 -%}
+    {%- assign sr_count_fmt = '76' -%}
+    {%- assign sr_rating = '4.1' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'black-cherry-old-fashioned-36-pack' -%}
+    {%- assign sr_count = 84 -%}
+    {%- assign sr_count_fmt = '84' -%}
+    {%- assign sr_rating = '4.1' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'margarita-variety-24-pack' -%}
+    {%- assign sr_count = 296 -%}
+    {%- assign sr_count_fmt = '296' -%}
+    {%- assign sr_rating = '4.4' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'margarita-variety-36-pack' -%}
+    {%- assign sr_count = 296 -%}
+    {%- assign sr_count_fmt = '296' -%}
+    {%- assign sr_rating = '4.4' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'spiked-apple-cider-24-pack' -%}
+    {%- assign sr_count = 37 -%}
+    {%- assign sr_count_fmt = '37' -%}
+    {%- assign sr_rating = '4.2' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'spiked-apple-cider-36-pack' -%}
+    {%- assign sr_count = 37 -%}
+    {%- assign sr_count_fmt = '37' -%}
+    {%- assign sr_rating = '4.2' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'holiday-variety-24-pack' -%}
+    {%- assign sr_count = 275 -%}
+    {%- assign sr_count_fmt = '275' -%}
+    {%- assign sr_rating = '4.5' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'holiday-variety-36-pack' -%}
+    {%- assign sr_count = 276 -%}
+    {%- assign sr_count_fmt = '276' -%}
+    {%- assign sr_rating = '4.5' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'blueberry-lemonade-24-pack' -%}
+    {%- assign sr_count = 64 -%}
+    {%- assign sr_count_fmt = '64' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'blueberry-lemonade-36-pack' -%}
+    {%- assign sr_count = 66 -%}
+    {%- assign sr_count_fmt = '66' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'cozy-hot-chocolate-24-pack' -%}
+    {%- assign sr_count = 218 -%}
+    {%- assign sr_count_fmt = '218' -%}
+    {%- assign sr_rating = '4.0' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'cozy-hot-chocolate-36-pack' -%}
+    {%- assign sr_count = 218 -%}
+    {%- assign sr_count_fmt = '218' -%}
+    {%- assign sr_rating = '4.0' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'black-cherry-old-fashioned' -%}
+    {%- assign sr_count = 83 -%}
+    {%- assign sr_count_fmt = '83' -%}
+    {%- assign sr_rating = '4.1' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'blood-orange-mai-tai' -%}
+    {%- assign sr_count = 95 -%}
+    {%- assign sr_count_fmt = '95' -%}
+    {%- assign sr_rating = '4.1' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'blueberry-lemonade' -%}
+    {%- assign sr_count = 69 -%}
+    {%- assign sr_count_fmt = '69' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when '5pm-happy-hour-kit' -%}
+    {%- assign sr_count = 7 -%}
+    {%- assign sr_count_fmt = '7' -%}
+    {%- assign sr_rating = '5.0' -%}
+    {%- assign sr_source = 'Craftmix.com' -%}
+  {%- when 'classic-margarita' -%}
+    {%- assign sr_count = 121 -%}
+    {%- assign sr_count_fmt = '121' -%}
+    {%- assign sr_rating = '4.3' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'cozy-hot-chocolate' -%}
+    {%- assign sr_count = 220 -%}
+    {%- assign sr_count_fmt = '220' -%}
+    {%- assign sr_rating = '4.0' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'espresso-martini' -%}
+    {%- assign sr_count = 368 -%}
+    {%- assign sr_count_fmt = '368' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'holiday-variety' -%}
+    {%- assign sr_count = 282 -%}
+    {%- assign sr_count_fmt = '282' -%}
+    {%- assign sr_rating = '4.5' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'mango-margarita' -%}
+    {%- assign sr_count = 68 -%}
+    {%- assign sr_count_fmt = '68' -%}
+    {%- assign sr_rating = '4.5' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'margarita-variety' -%}
+    {%- assign sr_count = 299 -%}
+    {%- assign sr_count_fmt = '299' -%}
+    {%- assign sr_rating = '4.4' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'mint-mojito' -%}
+    {%- assign sr_count = 152 -%}
+    {%- assign sr_count_fmt = '152' -%}
+    {%- assign sr_rating = '4.3' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'passionfruit-paloma' -%}
+    {%- assign sr_count = 81 -%}
+    {%- assign sr_count_fmt = '81' -%}
+    {%- assign sr_rating = '4.7' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'skinny-margarita' -%}
+    {%- assign sr_count = 110 -%}
+    {%- assign sr_count_fmt = '110' -%}
+    {%- assign sr_rating = '4.0' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'spiked-apple-cider' -%}
+    {%- assign sr_count = 40 -%}
+    {%- assign sr_count_fmt = '40' -%}
+    {%- assign sr_rating = '4.2' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'strawberry-mule' -%}
+    {%- assign sr_count = 81 -%}
+    {%- assign sr_count_fmt = '81' -%}
+    {%- assign sr_rating = '4.3' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'variety-pack' -%}
+    {%- assign sr_count = 1757 -%}
+    {%- assign sr_count_fmt = '1,757' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'pink-lemonade' -%}
+    {%- assign sr_count = 29 -%}
+    {%- assign sr_count_fmt = '29' -%}
+    {%- assign sr_rating = '4.2' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'lemonade-variety' -%}
+    {%- assign sr_count = 128 -%}
+    {%- assign sr_count_fmt = '128' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon & Craftmix.com' -%}
+  {%- when 'variety-36-welcome-kit' -%}
+    {%- assign sr_count = 1712 -%}
+    {%- assign sr_count_fmt = '1,712' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'holiday-variety-36-welcome-kit' -%}
+    {%- assign sr_count = 275 -%}
+    {%- assign sr_count_fmt = '275' -%}
+    {%- assign sr_rating = '4.5' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'spiked-apple-cider-3rd-party' -%}
+    {%- assign sr_count = 37 -%}
+    {%- assign sr_count_fmt = '37' -%}
+    {%- assign sr_rating = '4.2' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'variety-bundle-36' -%}
+    {%- assign sr_count = 1712 -%}
+    {%- assign sr_count_fmt = '1,712' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'variety-bundle-24' -%}
+    {%- assign sr_count = 1712 -%}
+    {%- assign sr_count_fmt = '1,712' -%}
+    {%- assign sr_rating = '4.6' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'wild-berry' -%}
+    {%- assign sr_count = 15 -%}
+    {%- assign sr_count_fmt = '15' -%}
+    {%- assign sr_rating = '4.7' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'lemon-lime' -%}
+    {%- assign sr_count = 3 -%}
+    {%- assign sr_count_fmt = '3' -%}
+    {%- assign sr_rating = '5.0' -%}
+    {%- assign sr_source = 'Amazon' -%}
+  {%- when 'hydration-variety' -%}
+    {%- assign sr_count = 10 -%}
+    {%- assign sr_count_fmt = '10' -%}
+    {%- assign sr_rating = '4.2' -%}
+    {%- assign sr_source = 'Amazon' -%}
+{%- endcase -%}
+{%- assign sr_pct = sr_rating | times: 20 -%}
+{%- assign sr_rating_number = sr_rating | plus: 0 -%}
+{%- if sr_count > 0 and sr_rating_number >= 4 -%}
+  {%- assign sr_label = 'reviews' -%}
+  {%- if sr_count == 1 -%}{%- assign sr_label = 'review' -%}{%- endif -%}
+  {%- if mode == 'pdp' -%}
+    <a href="{% unless request.page_type == 'product' %}{{ product.url }}{% endunless %}#craftmix-static-reviews" class="cm-static-pdp-badge" aria-label="{{ sr_rating }} out of 5 stars based on {{ sr_count_fmt }} {{ sr_label }} from {{ sr_source }}" onkeydown="if (event.key === ' ') { event.preventDefault(); this.click(); }">
+      <span class="cm-sr-stars" aria-hidden="true">
+        <span class="cm-sr-stars-bg">★★★★★</span>
+        <span class="cm-sr-stars-fill" style="width: {{ sr_pct }}%;">★★★★★</span>
+      </span>
+      <span class="cm-sr-rating">{{ sr_rating }}</span>
+      <span class="cm-sr-count">({{ sr_count_fmt }} {{ sr_label }})</span>
+    </a>
+  {%- elsif mode == 'card' -%}
+    <div class="product-card-stars-container" data-product-id="{{ product.id }}">
+      <div class="product-card-stars">
+        <span class="cm-sr-stars cm-sr-stars--sm" aria-hidden="true">
+          <span class="cm-sr-stars-bg">★★★★★</span>
+          <span class="cm-sr-stars-fill" style="width: {{ sr_pct }}%;">★★★★★</span>
+        </span>
+        <p class="product-review-rating-number" style="display: inline;">{{ sr_rating }}</p>
+      </div>
+      <p class="product-card-reviews">{{ sr_count_fmt }} {{ sr_label }}</p>
+      <h2 class="product-card-title">{{ product.title | replace_first: "2025 - ", "" }}</h2>
+    </div>
+  {%- elsif mode == 'carousel' -%}
+    <div class="flavor-carousel-product-card-stars">
+      <span class="cm-sr-stars cm-sr-stars--sm" aria-hidden="true">
+        <span class="cm-sr-stars-bg">★★★★★</span>
+        <span class="cm-sr-stars-fill" style="width: {{ sr_pct }}%;">★★★★★</span>
+      </span>
+      <p class="carousel-review-average">{{ sr_rating }} ({{ sr_count_fmt }})</p>
+    </div>
+  {%- elsif mode == 'inline' -%}
+    <span class="cm-static-inline-badge" aria-label="{{ sr_rating }} out of 5 stars from {{ sr_count_fmt }} {{ sr_label }}">
+      <span class="cm-sr-stars cm-sr-stars--sm" aria-hidden="true">
+        <span class="cm-sr-stars-bg">★★★★★</span>
+        <span class="cm-sr-stars-fill" style="width: {{ sr_pct }}%;">★★★★★</span>
+      </span>
+      <span class="cm-sr-rating">{{ sr_rating }}</span>
+      <span class="cm-sr-count">({{ sr_count_fmt }})</span>
+    </span>
+  {%- elsif mode == 'header' -%}
+    <div class="main-review-header-stars">
+      <span class="cm-sr-stars cm-sr-stars--lg" aria-hidden="true">
+        <span class="cm-sr-stars-bg">★★★★★</span>
+        <span class="cm-sr-stars-fill" style="width: {{ sr_pct }}%;">★★★★★</span>
+      </span>
+      <p class="main-review-average">{{ sr_rating }}</p>
+    </div>
+    <p class="main-reviews-header-number">{{ sr_count_fmt }} {{ sr_label }}</p>
+    <p class="cm-sr-source-note">Based on {{ sr_source }} reviews</p>
+  {%- endif -%}
+{%- else -%}
+  {%- if mode == 'card' -%}
+    <div class="product-card-stars-container" data-product-id="{{ product.id }}">
+      <h2 class="product-card-title">{{ product.title | replace_first: "2025 - ", "" }}</h2>
+    </div>
+  {%- elsif mode == 'header' -%}
+    <p class="main-reviews-header-number">Craftmix Customer Reviews</p>
+    <p class="cm-sr-source-note">Based on verified Craftmix.com reviews</p>
+  {%- endif -%}
+{%- endif -%}

@@ -259,34 +259,7 @@
 
 {% endstyle %}
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    function updateCarouselProductReviews() {
-      const cards = document.querySelectorAll('.flavor-carousel-product-card');
 
-      cards.forEach(card => {
-        const productId = card.dataset.productId;
-        const badgeEl = document.querySelector(`.stamped-product-reviews-badge[data-id="${productId}"] .stamped-badge`);
-        const avgEl = card.querySelector('.carousel-review-average');
-
-        if (!badgeEl || !avgEl) return;
-
-        const avg = badgeEl.getAttribute('data-rating') || '0.0';
-        avgEl.textContent = avg;
-      });
-    }
-
-    // Mutation observer for each hidden badge
-    const badges = document.querySelectorAll('.stamped-product-reviews-badge');
-    badges.forEach(badge => {
-      const observer = new MutationObserver(updateCarouselProductReviews);
-      observer.observe(badge, { childList: true, subtree: true });
-    });
-
-    // Fallback in case observer doesn’t trigger
-    setTimeout(updateCarouselProductReviews, 1500);
-  });
-</script>
 {% javascript %}
 document.addEventListener('DOMContentLoaded', function() {
   const addToCartButtons = document.querySelectorAll('.flavor-carousel-product-card-add-btn');

@@ -54,13 +54,7 @@
               <div class="media-atc-product-info">
                 <div class="media-atc-product-title">{{ block.settings.product.title }}</div>
                 <div class="media-atc-product-details">12 pack - <span class="igPrice" data-product-id="{{ block.settings.product.id }}">$14.99</span></div>
-                <div
-                  class="stamped-product-reviews-badge media-atc-review-stars"
-                  data-id="{{ block.settings.product.id }}"
-                  data-product-handle="{{ block.settings.product.handle }}"
-                  data-product-title="{{ block.settings.product.title }}"
-                  data-review-count="true"
-                ></div>
+                {% render 'static-review-badge', product: block.settings.product, mode: 'inline' %}
               </div>
               <div class="media-atc-button-container">
                   <form method="post" action="/cart/add" class="media-atc-form">

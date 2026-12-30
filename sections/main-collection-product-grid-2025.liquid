@@ -65,24 +65,7 @@
                 <a href="{{ product.url }}" class="product-card-img-link">
                 <div class="product-card-main product-card-main-{{ product.id }}"  style="--bg-image: url('{{ product.metafields.custom.product_card_bg_image | img_url: '600x' }}');">
                   <div class="product-card-info {% if product.title contains 'Happy Hour Kit' %} happy-hour{% endif %}">
-                  <!-- 🔒 Hidden stamped widget ( for stamped data) -->
-                  <div 
-                    class="stamped-product-reviews-badge" 
-                    data-id="{{ product.id }}" 
-                    data-name="{{ product.title | escape }}" 
-                    data-url="{{ shop.url }}{{ product.url }}"
-                    style="display: none;">
-                  </div>
-                  
-                  <!-- ✅ Styled layout -->
-                  <div class="product-card-stars-container" data-product-id="{{ product.id }}">
-                    <div class="product-card-stars">
-                      <img src="{{ 'stars-dark.svg' | asset_url }}" alt="Rating stars" width="105" height="18">
-                      <p class="product-review-rating-number" style="display: none;"></p>
-                    </div>
-                    <p class="product-card-reviews"></p>
-                    <h2 class="product-card-title">{{ product.title | replace_first: "2025 - ", "" }}</h2>
-                  </div>
+                  {% render 'static-review-badge', product: product, mode: 'card' %}
 
                   </div>
     
@@ -184,60 +167,7 @@
     <img class="background-fruit palmtree-bg" src="https://cdn.shopify.com/s/files/1/2340/1623/files/palmtree.png?v=1739183756" loading="lazy" width="266" height="275" alt="Palmtree">              
 </div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    function updateCustomStampedInfo() {
-      const containers = document.querySelectorAll('.product-card-stars-container');
-      containers.forEach(container => {
-        const productId = container.dataset.productId;
-        const badgeEl = container.parentElement.querySelector(`.stamped-product-reviews-badge[data-id="${productId}"] .stamped-badge`);
-        const captionEl = badgeEl?.querySelector('.stamped-badge-caption[data-reviews]');
 
-        // Stamped can move/remove aria-label during accessibility updates.
-        // Read its numeric data instead; missing data is not a zero-review result.
-        const rawCount = captionEl?.getAttribute('data-reviews');
-        if (!rawCount || !/^\d+$/.test(rawCount)) return;
-        const count = Number(rawCount);
-        const avg = badgeEl.getAttribute('data-rating') || captionEl.getAttribute('data-rating');
-
-        const ratingEl = container.querySelector('.product-review-rating-number');
-        const countEl = container.querySelector('.product-card-reviews');
-
-        if (ratingEl) {
-          if (count === 0 || !avg) {
-            ratingEl.style.display = 'none';
-          } else {
-            ratingEl.textContent = avg;
-            ratingEl.style.display = 'inline'; // In case it was previously hidden
-          }
-        }
-                
-        if (countEl) {
-          if (count === 0) {
-            countEl.textContent = 'No reviews yet!';
-          } else {
-            countEl.textContent = `${count} review${count !== 1 ? 's' : ''}`;
-          }
-        }
-      });
-    }
-
-    const observer = new MutationObserver(updateCustomStampedInfo);
-
-    const badgeContainers = document.querySelectorAll('.product-card-info .stamped-product-reviews-badge');
-    badgeContainers.forEach(container => {
-      observer.observe(container, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['data-reviews', 'data-rating']
-      });
-    });
-
-    // Also handle badges that finished loading before the observer was attached.
-    updateCustomStampedInfo();
-  });
-</script>
 
 {% javascript %}
 
