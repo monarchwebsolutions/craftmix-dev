@@ -501,8 +501,8 @@
           placeholder.style.display = 'none';
           stickyWrapper.parentNode.insertBefore(placeholder, stickyWrapper);
 
-          // Initialize
-          wrapperHeight = stickyWrapper.offsetHeight;
+          // Measure the wrapper before the first scroll, including review anchor jumps.
+          onResize();
 
           window.addEventListener('scroll', onScroll, { passive: true });
           window.addEventListener('resize', onResize);
@@ -524,6 +524,8 @@
         function onResize() {
           if (stickyWrapper) {
             wrapperHeight = stickyWrapper.offsetHeight;
+            const reviews = document.getElementById('craftmix-static-reviews');
+            if (reviews) reviews.style.setProperty('--cm-sticky-header-height', wrapperHeight + 'px');
             if (placeholder && stickyWrapper.classList.contains('is-sticky')) {
               placeholder.style.height = wrapperHeight + 'px';
             }
